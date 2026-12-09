@@ -1,0 +1,143 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Bedikian AI Agency OS 2.0",
+    "theme_version": "2.2.0",
+    "theme_author": "Daron Bedikian AI",
+    "theme_documentation_url": "https://2xaaiq-q3.myshopify.com",
+    "theme_support_url": "https://2xaaiq-q3.myshopify.com"
+  },
+  {
+    "name": "Farbschemata",
+    "settings": [
+      {
+        "type": "color_scheme_group",
+        "id": "color_schemes",
+        "definition": [
+          {
+            "type": "color",
+            "id": "background",
+            "label": "Hintergrund",
+            "default": "#0B0F17"
+          },
+          {
+            "type": "color_background",
+            "id": "background_gradient",
+            "label": "Hintergrund-Verlauf"
+          },
+          {
+            "type": "color",
+            "id": "card_bg",
+            "label": "Karten-Hintergrund",
+            "default": "#131A29"
+          },
+          {
+            "type": "color",
+            "id": "text",
+            "label": "Text",
+            "default": "#F8FAFC"
+          },
+          {
+            "type": "color",
+            "id": "text_muted",
+            "label": "Sekundärtext",
+            "default": "#94A3B8"
+          },
+          {
+            "type": "color",
+            "id": "button",
+            "label": "Primärer Button & Akzent",
+            "default": "#D4AF37"
+          },
+          {
+            "type": "color",
+            "id": "button_label",
+            "label": "Button-Text",
+            "default": "#0B0F17"
+          },
+          {
+            "type": "color",
+            "id": "accent_secondary",
+            "label": "ROI / Status Akzent",
+            "default": "#10B981"
+          },
+          {
+            "type": "color",
+            "id": "border",
+            "label": "Rahmen & Linien",
+            "default": "#232F46"
+          }
+        ],
+        "role": {
+          "text": "text",
+          "background": {
+            "solid": "background",
+            "gradient": "background_gradient"
+          },
+          "links": "button",
+          "icons": "button",
+          "primary_button": "button",
+          "on_primary_button": "button_label",
+          "primary_button_border": "button",
+          "secondary_button": "card_bg",
+          "on_secondary_button": "text",
+          "secondary_button_border": "border"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Typografie & Layout",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_header_font",
+        "default": "plus_jakarta_sans_n7",
+        "label": "Überschriften-Schriftart"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "default": "plus_jakarta_sans_n4",
+        "label": "Fließtext-Schriftart"
+      },
+      {
+        "type": "range",
+        "id": "page_width",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "default": 1240,
+        "unit": "px",
+        "label": "Maximale Seitenbreite"
+      },
+      {
+        "type": "range",
+        "id": "card_radius",
+        "min": 0,
+        "max": 28,
+        "step": 2,
+        "default": 16,
+        "unit": "px",
+        "label": "Eckenradius der Karten"
+      }
+    ]
+  },
+  {
+    "name": "Agentur & Branding",
+    "settings": [
+      {
+        "type": "text",
+        "id": "agency_name",
+        "label": "Agentur-Name",
+        "default": "BEDIKIAN.AI"
+      },
+      {
+        "type": "text",
+        "id": "founder_name",
+        "label": "Gründer",
+        "default": "Daron Bedikian"
+      }
+    ]
+  }
+]

@@ -1,0 +1,59 @@
+<section id="projekt-anfrage" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-2' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container" style="max-width: 820px;">
+    <div class="section-header text-center">
+      <div class="badge-pill">{{ section.settings.badge_text }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.description }}</p>
+    </div>
+    <div class="theme-card">
+      {% form 'contact', id: 'ContactForm' %}
+        {% if form.posted_successfully? %}
+          <div style="padding: 16px; border-radius: 10px; border: 1px solid var(--color-accent-secondary); margin-bottom: 20px;">
+            Danke! Deine Vormerkung ist eingegangen.
+          </div>
+        {% endif %}
+        {% if form.errors %}
+          <div style="padding: 16px; border-radius: 10px; border: 1px solid #EF4444; margin-bottom: 20px;">
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+          <div>
+            <label for="ContactForm-name" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Dein Name *</label>
+            <input type="text" id="ContactForm-name" name="contact[name]" required placeholder="Max Mustermann" class="theme-input">
+          </div>
+          <div>
+            <label for="ContactForm-email" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Geschäftliche E-Mail *</label>
+            <input type="email" id="ContactForm-email" name="contact[email]" required placeholder="name@unternehmen.de" class="theme-input">
+          </div>
+        </div>
+        <div style="margin-bottom: 16px;">
+          <label for="ContactForm-company" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Unternehmen & Branche</label>
+          <input type="text" id="ContactForm-company" name="contact[company]" placeholder="Name deines Unternehmens (optional)" class="theme-input">
+        </div>
+        <div style="margin-bottom: 22px;">
+          <label for="ContactForm-body" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Deine Wunschrolle *</label>
+          <textarea id="ContactForm-body" name="contact[body]" rows="5" required placeholder="Welche Rolle interessiert dich?" class="theme-input"></textarea>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%;">{{ section.settings.submit_label }}</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Kontakt & Lead-Formular",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
+    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Direkter Draht zum Gründer" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Starten wir mit Ihrem ersten KI-Mitarbeiter." },
+    { "type": "textarea", "id": "description", "label": "Beschreibung", "default": "Senden Sie Ihre Konfiguration oder schildern Sie kurz Ihren Engpass. Ich melde mich persönlich innerhalb von 24 Stunden." },
+    { "type": "text", "id": "submit_label", "label": "Absenden-Button Text", "default": "Unverbindliche Projektanfrage absenden" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 88 }
+  ],
+  "presets": [
+    { "name": "Kontakt & Lead-Formular", "settings": { "color_scheme": "scheme-2" } }
+  ]
+}
+{% endschema %}

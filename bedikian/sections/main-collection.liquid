@@ -1,0 +1,27 @@
+<section class="shopify-section-wrapper color-scheme-1 section-spacing">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-pill">KI-Lösungen</div>
+      <h2>{{ collection.title | default: 'Unsere KI-Mitarbeiter' }}</h2>
+      <p>{{ collection.description }}</p>
+    </div>
+    <div class="grid-3">
+      {% for product in collection.products %}
+        <div class="theme-card">
+          <h3>{{ product.title }}</h3>
+          <p class="muted-text" style="margin: 12px 0 20px;">{{ product.description | strip_html | truncate: 140 }}</p>
+          <a href="{{ product.url }}" class="btn-primary">Details & Festpreis ansehen</a>
+        </div>
+      {% else %}
+        <div class="theme-card">
+          <h3>KI-Belegschaft individuell zusammenstellen</h3>
+          <p class="muted-text" style="margin: 12px 0 20px;">Nutzen Sie unseren Festpreis-Konfigurator auf der Startseite.</p>
+          <a href="{{ routes.root_url }}#konfigurator" class="btn-primary">Zum Konfigurator</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Kollektion", "settings": [] }
+{% endschema %}

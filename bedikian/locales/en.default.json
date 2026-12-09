@@ -1,0 +1,21 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_text": "Direkt zum Inhalt springen"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "KI-Agent konfigurieren & buchen",
+      "sold_out": "Aktuell ausgebucht",
+      "unavailable": "Nicht verfügbar"
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Deine KI-Belegschaft",
+      "empty": "Noch keine KI-Agents ausgewählt.",
+      "checkout": "Direkt über Shopify beauftragen"
+    }
+  }
+}

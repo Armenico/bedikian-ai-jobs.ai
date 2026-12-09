@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>
+    {{ page_title }}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+  <meta name="description" content="KI-Automatisierungsagentur von Daron Bedikian. Autonome KI-Mitarbeiter zum transparenten Festpreis.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    {{ settings.type_header_font | font_face: font_display: 'swap' }}
+    {{ settings.type_body_font | font_face: font_display: 'swap' }}
+
+    :root {
+      --page-width: {{ settings.page_width | default: 1240 }}px;
+      --card-radius: {{ settings.card_radius | default: 16 }}px;
+      --font-heading-family: {{ settings.type_header_font.family }}, 'Plus Jakarta Sans', sans-serif;
+      --font-body-family: {{ settings.type_body_font.family }}, 'Plus Jakarta Sans', sans-serif;
+    }
+
+    {% for scheme in settings.color_schemes -%}
+      .color-{{ scheme.id }} {
+        --color-background: {{ scheme.settings.background }};
+        --color-background-gradient: {{ scheme.settings.background_gradient | default: 'none' }};
+        --color-card-bg: {{ scheme.settings.card_bg }};
+        --color-text: {{ scheme.settings.text }};
+        --color-text-muted: {{ scheme.settings.text_muted }};
+        --color-button: {{ scheme.settings.button }};
+        --color-button-label: {{ scheme.settings.button_label }};
+        --color-accent-secondary: {{ scheme.settings.accent_secondary }};
+        --color-border: {{ scheme.settings.border }};
+        background-color: var(--color-background);
+        background-image: var(--color-background-gradient);
+        color: var(--color-text);
+      }
+    {%- endfor %}
+  </style>
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+
+  {{ content_for_header }}
+</head>
+<body class="color-scheme-1">
+  {% section 'announcement-bar' %}
+  {% section 'header' %}
+  <main id="MainContent" role="main">
+    {{ content_for_layout }}
+  </main>
+  {% section 'footer' %}
+</body>
+</html>

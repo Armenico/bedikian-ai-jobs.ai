@@ -1,0 +1,53 @@
+<section id="track-record" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-1' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-pill">{{ section.settings.badge_text }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.description }}</p>
+    </div>
+    <div class="grid-3">
+      {% for block in section.blocks %}
+        <div class="theme-card" {{ block.shopify_attributes }}>
+          <span class="agent-category">{{ block.settings.tag }}</span>
+          <h3 style="margin: 10px 0 12px; font-size: 20px;">{{ block.settings.title }}</h3>
+          <p class="muted-text" style="font-size: 14.5px;">{{ block.settings.text }}</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Referenzen & Meilensteine",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
+    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Warum Daron Bedikian" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Konzern-Präzision trifft auf unternehmerische Geschwindigkeit." },
+    { "type": "textarea", "id": "description", "label": "Beschreibung", "default": "Viele KI-Berater kennen nur Prompts. Ich kenne geschäftskritische IT-Systeme im regulierten Umfeld – und weiß aus eigener Gründung, wie KI-Agents echten Umsatz erwirtschaften." },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 88 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 88 }
+  ],
+  "blocks": [
+    {
+      "type": "milestone",
+      "name": "Referenz-Karte",
+      "settings": [
+        { "type": "text", "id": "tag", "label": "Kategorie-Label", "default": "Enterprise Software" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "adesso SE & VR Banking App" },
+        { "type": "textarea", "id": "text", "label": "Beschreibung", "default": "Mitentwicklung an der Online-Banking-App der VR Bank (12 Mio.+ Downloads, 5 Mio.+ tägliche Logins)." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Referenzen & Meilensteine",
+      "settings": { "color_scheme": "scheme-1" },
+      "blocks": [
+        { "type": "milestone", "settings": { "tag": "Enterprise Software & UX/UI", "title": "adesso SE & VR Banking App", "text": "Jahrelange Erfahrung bei einem der größten deutschen IT-Beratungskonzerne im Versicherungs- und Bankensektor. Mitentwicklung an der VR Banking App (12 Mio.+ Downloads, 5 Mio.+ tägliche Logins)." } },
+        { "type": "milestone", "settings": { "tag": "Eigener Praxisbeweis", "title": "Virale Pilates-Marke (1 Mio.+ Views)", "text": "Aufbau und Skalierung einer eigenen Marke mithilfe autonomer KI-Mitarbeiter für SEO, SEA und Backoffice. Was ich für Ihre Firma baue, läuft in meinem eigenen Unternehmen bereits täglich produktiv." } },
+        { "type": "milestone", "settings": { "tag": "Internationale Perspektive", "title": "Pragmatisch & Ergebnisorientiert", "text": "Stationen im In- und Ausland (u. a. Dubai) sowie die Verantwortung als Familienvater prägen meine Arbeitsweise: funktionierende Systeme mit klarem ROI und ehrlichen Festpreisen." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

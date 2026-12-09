@@ -1,0 +1,472 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-agency",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "badge_text": "BEDIKIAN.AI · Digitale Rollen",
+        "headline_prefix": "KI-Mitarbeiter für",
+        "headline_highlight": "dein Unternehmen.",
+        "subheadline": "Judith organisiert dein Büro. Nora prüft deine Sichtbarkeit bei Google. Mila bereitet deine Kampagnenmotive auf. Entdecke die geplanten Rollen und merke deinen Favoriten vor.",
+        "primary_btn_label": "KI-Team entdecken",
+        "primary_btn_link": "#ki-mitarbeiter",
+        "secondary_btn_label": "So funktioniert’s",
+        "secondary_btn_link": "#einfuehrung",
+        "stat_1_num": "24",
+        "stat_1_label": "Geplante Rollen",
+        "stat_2_num": "5",
+        "stat_2_label": "Arbeitsbereiche",
+        "stat_3_num": "1:1",
+        "stat_3_label": "Persönliche Einführung"
+      }
+    },
+    "catalog": {
+      "type": "agent-catalog",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "badge_text": "Rollenkatalog",
+        "heading": "Wer passt in dein Team?",
+        "description": "Wähle einen Arbeitsbereich und entdecke die Aufgaben der einzelnen KI-Mitarbeiter. Alle gezeigten Rollen sind in Planung. Deine Vormerkung ist kostenlos und unverbindlich."
+      },
+      "blocks": {
+        "judith": {
+          "type": "agent",
+          "settings": {
+            "title": "Judith – KI-Bürokraft",
+            "avatar": "👩🏻‍💼",
+            "category_label": "Büro",
+            "roi_badge": "In Planung",
+            "description": "Ordnet offene Aufgaben und bereitet montags deine Wochenübersicht mit Fristen und Checklisten vor.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "nora": {
+          "type": "agent",
+          "settings": {
+            "title": "Nora – KI-SEO-Managerin",
+            "avatar": "👩🏽‍💻",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Prüft die Sichtbarkeit deiner Seiten und erstellt eine priorisierte Liste mit SEO-Maßnahmen.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "stella": {
+          "type": "agent",
+          "settings": {
+            "title": "Stella – KI-SEA-Managerin",
+            "avatar": "👩🏼‍💻",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Beobachtet Google Ads und meldet Budgetabweichungen sowie Kampagnen mit auffälligen Ergebnissen.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "mila": {
+          "type": "agent",
+          "settings": {
+            "title": "Mila – KI-Grafikdesignerin",
+            "avatar": "👩🏽‍🎨",
+            "category_label": "Design",
+            "roi_badge": "In Planung",
+            "description": "Überträgt ein freigegebenes Motiv in passende Formate für Anzeigen, Newsletter und Social Media.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "simon": {
+          "type": "agent",
+          "settings": {
+            "title": "Simon – KI-Kampagnenmanager",
+            "avatar": "👨🏻‍💼",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Gleicht Preis, Rabattcode, Laufzeit und Zielseite in deinen Kampagnenmaterialien ab.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "vera": {
+          "type": "agent",
+          "settings": {
+            "title": "Vera – KI-Webmasterin",
+            "avatar": "👩🏼‍🔧",
+            "category_label": "E-Commerce",
+            "roi_badge": "In Planung",
+            "description": "Prüft Buchungslinks, Handlungsaufforderungen und abgelaufene Aktionen auf deiner Website.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "paul": {
+          "type": "agent",
+          "settings": {
+            "title": "Paul – KI-Projektassistenz",
+            "avatar": "👨🏽‍💼",
+            "category_label": "Büro",
+            "roi_badge": "In Planung",
+            "description": "Fasst den Stand laufender Projekte zusammen und zeigt, wo eine Entscheidung aussteht.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "greta": {
+          "type": "agent",
+          "settings": {
+            "title": "Greta – KI-Wissensmanagerin",
+            "avatar": "👩🏻‍🏫",
+            "category_label": "Büro",
+            "roi_badge": "In Planung",
+            "description": "Ordnet freigegebene Arbeitsanleitungen und weist auf Widersprüche oder veraltete Angaben hin.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "clara": {
+          "type": "agent",
+          "settings": {
+            "title": "Clara – KI-Online-Redakteurin",
+            "avatar": "👩🏾‍💻",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Findet überholte Website-Texte und bereitet aktualisierte Entwürfe zur Freigabe vor.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "lena": {
+          "type": "agent",
+          "settings": {
+            "title": "Lena – KI-Social-Media-Managerin",
+            "avatar": "👩🏼‍🎤",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Macht aus deinen Angeboten einen Redaktionsplan mit Beitragsentwürfen für deine Kanäle.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "felix": {
+          "type": "agent",
+          "settings": {
+            "title": "Felix – KI-Präsentationsdesigner",
+            "avatar": "👨🏽‍🎨",
+            "category_label": "Design",
+            "roi_badge": "In Planung",
+            "description": "Entwirft aus deiner Gliederung und Markenvorlage einen Foliensatz.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "emma": {
+          "type": "agent",
+          "settings": {
+            "title": "Emma – KI-Shopmanagerin",
+            "avatar": "👩🏻‍💻",
+            "category_label": "E-Commerce",
+            "roi_badge": "In Planung",
+            "description": "Markiert fehlende Bilder, unvollständige Angaben und abgelaufene Aktionen im Shop.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "theo": {
+          "type": "agent",
+          "settings": {
+            "title": "Theo – KI-Marktanalyst",
+            "avatar": "👨🏾‍💻",
+            "category_label": "Analyse",
+            "roi_badge": "In Planung",
+            "description": "Dokumentiert Preis- und Angebotsänderungen auf ausgewählten Wettbewerbsseiten mit Quelle.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "ida": {
+          "type": "agent",
+          "settings": {
+            "title": "Ida – KI-Marketinganalystin",
+            "avatar": "👩🏽‍💼",
+            "category_label": "Analyse",
+            "roi_badge": "In Planung",
+            "description": "Verdichtet Marketingkennzahlen zu einem Wochenbericht mit den wichtigsten Veränderungen.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "pia": {
+          "type": "agent",
+          "settings": {
+            "title": "Pia – KI-Produkttexterin",
+            "avatar": "👩🏻‍🎨",
+            "category_label": "E-Commerce",
+            "roi_badge": "In Planung",
+            "description": "Erstellt aus deinen Produktdaten Beschreibungen, Kurztexte und Stichpunkte im Markenstil.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "anton": {
+          "type": "agent",
+          "settings": {
+            "title": "Anton – KI-Schlussredakteur",
+            "avatar": "👨🏼‍🏫",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Prüft Texte vor Veröffentlichung auf Schreibweise, Produktnamen und Preisangaben.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "ella": {
+          "type": "agent",
+          "settings": {
+            "title": "Ella – KI-Newsletter-Redakteurin",
+            "avatar": "👩🏾‍💼",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Schreibt zu jeder Aktion einen Entwurf mit Betreff, Vorschautext und Handlungsaufforderung.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "ben": {
+          "type": "agent",
+          "settings": {
+            "title": "Ben – KI-Mediengestalter",
+            "avatar": "👨🏻‍🎨",
+            "category_label": "Design",
+            "roi_badge": "In Planung",
+            "description": "Bereitet freigegebene Bilder in den gewünschten Maßen, Formaten und Dateinamen auf.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "finn": {
+          "type": "agent",
+          "settings": {
+            "title": "Finn – KI-Videoeditor",
+            "avatar": "👨🏾‍🎨",
+            "category_label": "Design",
+            "roi_badge": "In Planung",
+            "description": "Schneidet aus deinem Ausgangsvideo kurze Hochkantclips mit Untertiteln im Markenstil.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "livia": {
+          "type": "agent",
+          "settings": {
+            "title": "Livia – KI-Übersetzerin",
+            "avatar": "👩🏽‍🏫",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Überträgt Marketingtexte in die gewünschte Sprache und berücksichtigt dein Markenglossar.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "daria": {
+          "type": "agent",
+          "settings": {
+            "title": "Daria – KI-Datenmanagerin",
+            "avatar": "👩🏿‍💻",
+            "category_label": "E-Commerce",
+            "roi_badge": "In Planung",
+            "description": "Markiert doppelte Artikelnummern, fehlende Maße und uneinheitliche Einheiten in Produktlisten.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "oskar": {
+          "type": "agent",
+          "settings": {
+            "title": "Oskar – KI-Einkaufsassistent",
+            "avatar": "👨🏼‍💼",
+            "category_label": "Büro",
+            "roi_badge": "In Planung",
+            "description": "Vergleicht Lieferantenlisten und hebt Änderungen bei Preisen, Mindestmengen und Verpackungseinheiten hervor.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "alma": {
+          "type": "agent",
+          "settings": {
+            "title": "Alma – KI-Schulungsredakteurin",
+            "avatar": "👩🏼‍🏫",
+            "category_label": "Büro",
+            "roi_badge": "In Planung",
+            "description": "Verwandelt Arbeitsanleitungen in kurze Lernmodule mit Wissensfragen.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        },
+        "liv": {
+          "type": "agent",
+          "settings": {
+            "title": "Liv – KI-Standortmarketing-Managerin",
+            "avatar": "👩🏾‍🎨",
+            "category_label": "Marketing",
+            "roi_badge": "In Planung",
+            "description": "Vergleicht Adressen, Öffnungszeiten und Buchungslinks deiner Filialseiten mit den freigegebenen Angaben.",
+            "task_1": "",
+            "task_2": "",
+            "task_3": ""
+          }
+        }
+      },
+      "block_order": [
+        "judith",
+        "nora",
+        "stella",
+        "mila",
+        "simon",
+        "vera",
+        "paul",
+        "greta",
+        "clara",
+        "lena",
+        "felix",
+        "emma",
+        "theo",
+        "ida",
+        "pia",
+        "anton",
+        "ella",
+        "ben",
+        "finn",
+        "livia",
+        "daria",
+        "oskar",
+        "alma",
+        "liv"
+      ]
+    },
+    "track": {
+      "type": "track-record",
+      "settings": {
+        "color_scheme": "scheme-1"
+      },
+      "blocks": {
+        "m1": {
+          "type": "milestone",
+          "settings": {
+            "tag": "Enterprise Software & UX/UI",
+            "title": "adesso SE & VR Banking App",
+            "text": "Jahrelange Erfahrung bei einem der größten deutschen IT-Beratungskonzerne im Versicherungs- und Bankensektor. Mitentwicklung an der VR Banking App (12 Mio.+ Downloads, 5 Mio.+ tägliche Logins)."
+          }
+        },
+        "m2": {
+          "type": "milestone",
+          "settings": {
+            "tag": "Eigener Praxisbeweis",
+            "title": "Virale Pilates-Marke (1 Mio.+ Views)",
+            "text": "Aufbau und Skalierung einer eigenen Marke mithilfe autonomer KI-Mitarbeiter für SEO, SEA und Backoffice. Was ich für Ihre Firma baue, läuft in meinem eigenen Unternehmen bereits täglich produktiv."
+          }
+        },
+        "m3": {
+          "type": "milestone",
+          "settings": {
+            "tag": "Internationale Perspektive",
+            "title": "Pragmatisch & Ergebnisorientiert",
+            "text": "Stationen im In- und Ausland (u. a. Dubai) sowie die Verantwortung als Familienvater prägen meine Arbeitsweise: funktionierende Systeme mit klarem ROI und ehrlichen Festpreisen."
+          }
+        }
+      },
+      "block_order": [
+        "m1",
+        "m2",
+        "m3"
+      ]
+    },
+    "pricing": {
+      "type": "pricing-configurator",
+      "settings": {
+        "color_scheme": "scheme-2"
+      },
+      "disabled": true
+    },
+    "faq": {
+      "type": "faq-accordion",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "badge_text": "Einrichtung",
+        "heading": "So kommt dein KI-Mitarbeiter ins Team",
+        "description": "Vom ersten Interesse bis zur persönlichen Einführung."
+      },
+      "blocks": {
+        "f1": {
+          "type": "faq",
+          "settings": {
+            "question": "Wie merke ich eine Rolle vor?",
+            "answer": "Wähle eine Rolle im Katalog und sende das Formular ab. Wir informieren dich, sobald es für diese Rolle einen Starttermin oder Pilotplatz gibt."
+          }
+        },
+        "f2": {
+          "type": "faq",
+          "settings": {
+            "question": "Wann kann ich buchen?",
+            "answer": "Sobald eine Rolle buchbar ist, findest du auf ihrer Produktseite den Leistungsumfang, unterstützte Systeme und den Preis."
+          }
+        },
+        "f3": {
+          "type": "faq",
+          "settings": {
+            "question": "Wie läuft die Einführung ab?",
+            "answer": "Nach der Buchung vereinbaren wir einen persönlichen Termin, verbinden die vereinbarten Systeme und führen dein Team am ersten konkreten Arbeitsablauf ein."
+          }
+        }
+      },
+      "block_order": [
+        "f1",
+        "f2",
+        "f3"
+      ]
+    },
+    "contact": {
+      "type": "contact-lead",
+      "settings": {
+        "color_scheme": "scheme-2",
+        "badge_text": "Vormerkung",
+        "heading": "Welche Rolle interessiert dich?",
+        "description": "Nenne uns deine Wunschrolle. Wir melden uns, wenn es dazu Neuigkeiten gibt.",
+        "submit_label": "Unverbindlich vormerken"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "catalog",
+    "track",
+    "pricing",
+    "faq",
+    "contact"
+  ]
+}

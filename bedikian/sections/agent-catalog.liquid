@@ -1,0 +1,216 @@
+<section id="ki-mitarbeiter" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-2' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-pill">{{ section.settings.badge_text }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.description }}</p>
+    </div>
+
+    {% if section.settings.enable_filter %}
+    <div class="filter-tabs" aria-label="Rollen filtern">
+      <button type="button" class="filter-btn active" data-filter="all">Alle Rollen</button>
+<button type="button" class="filter-btn" data-filter="marketing">Marketing</button>
+<button type="button" class="filter-btn" data-filter="office">Büro</button>
+<button type="button" class="filter-btn" data-filter="design">Design</button>
+<button type="button" class="filter-btn" data-filter="shop">E-Commerce</button>
+<button type="button" class="filter-btn" data-filter="analysis">Analyse</button>    </div>
+    {% endif %}
+
+    <div class="grid-3">
+      {% for block in section.blocks %}
+        <article class="theme-card agent-card" id="rolle-{{ block.settings.title | split: ' – ' | first | handleize }}" data-category="{{ block.settings.category_label | replace: 'Büro', 'office' | replace: 'E-Commerce', 'shop' | replace: 'Analyse', 'analysis' | downcase }}" {{ block.shopify_attributes }}>
+          <div class="agent-card-top">
+            <span class="agent-category">{{ block.settings.category_label }}</span>
+            <span class="agent-roi-badge">{{ block.settings.roi_badge }}</span>
+          </div>
+          {% if block.settings.portrait != blank %}{{ block.settings.portrait | image_url: width: 140 | image_tag: loading: 'lazy', style: 'width:64px;height:64px;object-fit:cover;border-radius:50%' }}{% else %}<span aria-hidden="true" style="font-size:2.4rem">{{ block.settings.avatar }}</span>{% endif %}<h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.description }}</p>
+          <div>{% if block.settings.role_product != blank %}<a class="btn-secondary" href="{{ block.settings.role_product.url }}">Rolle ansehen</a>{% else %}<a class="btn-secondary" href="#projekt-anfrage" data-role-interest="{{ block.settings.title | escape }}">Für {{ block.settings.title | split: ' – ' | first | escape }} vormerken</a>{% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<script>document.addEventListener("click",function(event){const link=event.target.closest("[data-role-interest]");if(!link)return;const field=document.getElementById("ContactForm-body");if(field){field.value="Bitte informiere mich zum Start von "+link.dataset.roleInterest+".";}});</script>
+{% schema %}
+{
+  "name": "KI-Mitarbeiter Katalog",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Farbschema"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Badge-Text",
+      "default": "Spezialisierte KI-Fachexperten"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Überschrift",
+      "default": "Keine generischen Chatbots – sondern eigenständige KI-Mitarbeiter."
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Beschreibung",
+      "default": "Jeder KI-Agent wird individuell auf Ihre Prozesse, Schnittstellen und Qualitätsstandards trainiert. Wählen Sie einzelne Spezialisten oder kombinieren Sie ein ganzes KI-Team."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filter",
+      "label": "Kategorie-Filter anzeigen",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 20,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Abstand oben",
+      "default": 88
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 20,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "label": "Abstand unten",
+      "default": 88
+    }
+  ],
+  "blocks": [
+    {
+      "type": "agent",
+      "name": "KI-Mitarbeiter Karte",
+      "settings": [
+        {
+          "type": "select",
+          "id": "category",
+          "label": "Filter-Kategorie",
+          "options": [
+            {
+              "value": "marketing",
+              "label": "Marketing & Wachstum"
+            },
+            {
+              "value": "office",
+              "label": "Office & Operations"
+            },
+            {
+              "value": "finance",
+              "label": "Finanzen & Versicherung"
+            }
+          ],
+          "default": "marketing"
+        },
+        {
+          "type": "text",
+          "id": "category_label",
+          "label": "Kategorie-Anzeige",
+          "default": "Marketing & Wachstum"
+        },
+        {
+          "type": "text",
+          "id": "roi_badge",
+          "label": "ROI-Badge",
+          "default": "Spart ~25 Std./Monat"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Name des KI-Agents",
+          "default": "KI-SEO-Mitarbeiter"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Beschreibung",
+          "default": "Übernimmt Ihre gesamte organische Sichtbarkeit."
+        },
+        {
+          "type": "text",
+          "id": "task_1",
+          "label": "Aufgabe 1",
+          "default": "Automatisierte Keyword-Analyse"
+        },
+        {
+          "type": "text",
+          "id": "task_2",
+          "label": "Aufgabe 2",
+          "default": "SEO-Content-Erstellung"
+        },
+        {
+          "type": "text",
+          "id": "task_3",
+          "label": "Aufgabe 3",
+          "default": "Wöchentliches Sichtbarkeits-Reporting"
+        },
+        {
+          "type": "text",
+          "id": "base_price",
+          "label": "Basis-Festpreis (EUR)",
+          "default": "1.490"
+        },
+        {
+          "type": "text",
+          "id": "config_id",
+          "label": "Konfigurator-ID (seo, sea, office, support, finance)",
+          "default": "seo"
+        },
+        {
+          "type": "text",
+          "id": "avatar",
+          "label": "Avatar-Symbol"
+        },
+        {
+          "type": "image_picker",
+          "id": "portrait",
+          "label": "Porträt (optional)"
+        },
+        {
+          "type": "product",
+          "id": "role_product",
+          "label": "Verknüpftes Shopify-Produkt"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "KI-Mitarbeiter Katalog",
+      "settings": {
+        "color_scheme": "scheme-2"
+      },
+      "blocks": [
+        {
+          "type": "agent",
+          "settings": {
+            "title": "KI-SEO-Mitarbeiter",
+            "base_price": "1.490",
+            "config_id": "seo"
+          }
+        },
+        {
+          "type": "agent",
+          "settings": {
+            "title": "KI-Office-Mitarbeiter",
+            "category": "office",
+            "category_label": "Office & Backoffice",
+            "base_price": "1.290",
+            "config_id": "office"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

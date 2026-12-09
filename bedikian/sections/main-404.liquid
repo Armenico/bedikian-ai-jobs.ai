@@ -1,0 +1,13 @@
+<section class="shopify-section-wrapper color-scheme-1 section-spacing">
+  <div class="container" style="max-width: 720px; text-align: center;">
+    <div class="theme-card">
+      <div class="badge-pill">Startseite aufrufen</div>
+      <h1 style="font-size: 32px; margin: 18px 0 12px;">Willkommen bei {{ settings.agency_name }}</h1>
+      <p class="muted-text" style="margin-bottom: 28px;">Die aufgerufene Unterseite existiert nicht oder wurde verschoben. Wechseln Sie direkt zur Hauptübersicht unserer autonomen KI-Mitarbeiter.</p>
+      <a href="{{ routes.root_url }}" class="btn-primary">Zur Startseite & KI-Konfigurator</a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "404 Weiterleitung", "settings": [] }
+{% endschema %}

@@ -1,0 +1,30 @@
+<footer class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-1' }} site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand-logo" style="margin-bottom: 10px;"><span class="brand-dot"></span><span>{{ settings.agency_name }}</span></div>
+        <p style="max-width: 380px;">{{ section.settings.footer_about }}</p>
+      </div>
+      <div class="footer-links">
+        {% for policy in shop.policies %}
+          {% if policy != blank %}<a href="{{ policy.url }}">{{ policy.title }}</a>{% endif %}
+        {% endfor %}
+        <a href="{{ routes.root_url }}#einfuehrung">Ablauf</a>
+        <a href="{{ routes.root_url }}#projekt-anfrage">Kontakt</a>
+      </div>
+    </div>
+    <div style="border-top: 1px solid var(--color-border); padding-top: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px;">
+      <span>&copy; {{ 'now' | date: "%Y" }} {{ settings.founder_name }} · Alle Rechte vorbehalten.</span>
+      <span>Powered by Shopify Online Store 2.0</span>
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
+    { "type": "textarea", "id": "footer_about", "label": "Über-Text im Footer", "default": "BEDIKIAN.AI entwickelt KI-Mitarbeiter für Büro, Marketing, Design und E-Commerce. Wähle eine Rolle und lerne ihren Aufgabenbereich kennen." }
+  ]
+}
+{% endschema %}

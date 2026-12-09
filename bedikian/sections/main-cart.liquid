@@ -1,0 +1,28 @@
+<section class="shopify-section-wrapper color-scheme-1 section-spacing">
+  <div class="container" style="max-width: 820px;">
+    <div class="theme-card">
+      <h1 style="font-size: 30px; margin-bottom: 20px;">Ihre ausgewählten KI-Mitarbeiter</h1>
+      {% if cart.item_count > 0 %}
+        <form action="{{ routes.cart_url }}" method="post">
+          {% for item in cart.items %}
+            <div style="display: flex; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--color-border);">
+              <div><strong>{{ item.product.title }}</strong><div class="muted-text" style="font-size: 13px;">{{ item.variant.title }}</div></div>
+              <strong>{{ item.final_line_price | money }}</strong>
+            </div>
+          {% endfor %}
+          <div style="display: flex; justify-content: space-between; margin: 24px 0; font-size: 20px;">
+            <span>Gesamtsumme:</span>
+            <strong class="accent-text">{{ cart.total_price | money }}</strong>
+          </div>
+          <button type="submit" name="checkout" class="btn-primary" style="width: 100%;">Weiter zum Shopify Checkout</button>
+        </form>
+      {% else %}
+        <p class="muted-text" style="margin-bottom: 20px;">Sie haben noch keine KI-Agents ausgewählt.</p>
+        <a href="{{ routes.root_url }}#konfigurator" class="btn-primary">Zum Festpreis-Konfigurator</a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Warenkorb", "settings": [] }
+{% endschema %}

@@ -1,0 +1,17 @@
+<section class="shopify-section-wrapper color-scheme-1 section-spacing">
+  <div class="container" style="max-width: 900px;">
+    <div class="theme-card">
+      <div class="badge-pill">KI-Agent Paket</div>
+      <h1 style="font-size: 36px; margin: 16px 0;">{{ product.title }}</h1>
+      <div class="accent-text" style="font-size: 24px; font-weight: 800; margin-bottom: 20px;">{{ product.price | money }}</div>
+      <div class="muted-text" style="margin-bottom: 28px;">{{ product.description }}</div>
+      {% form 'product', product %}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+        <button type="submit" class="btn-primary">Diesen KI-Agent direkt beauftragen</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{ "name": "Produkt-Details", "settings": [] }
+{% endschema %}
