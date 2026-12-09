@@ -1,53 +1,53 @@
-<section class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-1' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+<section id="ablauf" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-1' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="container">
     <div class="section-header">
       <div class="badge-pill">{{ section.settings.badge_text }}</div>
       <h2>{{ section.settings.heading }}</h2>
       <p>{{ section.settings.description }}</p>
     </div>
-    <div class="grid-3">
+    <div class="grid-4">
       {% for block in section.blocks %}
         <div class="theme-card" {{ block.shopify_attributes }}>
           <div class="agent-category" style="margin-bottom: 8px;">{{ block.settings.eyebrow }}</div>
-          <h3 style="font-size: 20px; margin-bottom: 10px;">{{ block.settings.title }}</h3>
-          <p class="muted-text" style="font-size: 14.5px;">{{ block.settings.text }}</p>
+          <h3 style="font-size: 18px; margin-bottom: 10px;">{{ block.settings.title }}</h3>
+          <p class="muted-text" style="font-size: 14px;">{{ block.settings.text }}</p>
         </div>
       {% endfor %}
+    </div>
+
+    <div style="margin-top: 28px; padding: 22px 26px; border-radius: var(--card-radius); background-color: var(--color-card-bg); border: 1px solid var(--color-border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
+      <div>
+        <strong style="font-size: 16px; display: block;">Du möchtest noch nicht direkt bestellen?</strong>
+        <span class="muted-text" style="font-size: 14px;">Kein Problem: Buche vorab eine kostenfreie, individuelle Beratung und wir prüfen gemeinsam euren Einsatzfall.</span>
+      </div>
+      <a href="#projekt-anfrage" class="btn-secondary">Individuelle Beratung buchen</a>
     </div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "Mehrspaltig / Prozess",
+  "name": "Ablauf & Prozess (4 Schritte)",
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
-    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Ablauf & Methodik" },
-    { "type": "text", "id": "heading", "label": "Überschrift", "default": "In 3 klaren Schritten zu Ihrer KI-Belegschaft." },
-    { "type": "textarea", "id": "description", "label": "Untertitel", "default": "Strukturiert, messbar und ohne monatelange IT-Großprojekte." },
-    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 88 },
-    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 88 }
+    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "KI-Prozessautomatisierung Ablauf" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Vom Kauf im Shop bis zum produktiven KI-Mitarbeiter in 4 Schritten." },
+    { "type": "textarea", "id": "description", "label": "Untertitel", "default": "Standardisiertes Grundgerüst für schnelle Ergebnisse – kombiniert mit persönlicher Individualisierung für eure Branche." },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 84 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 84 }
   ],
   "blocks": [
     {
       "type": "column",
-      "name": "Spalte / Schritt",
+      "name": "Schritt",
       "settings": [
-        { "type": "text", "id": "eyebrow", "label": "Schritt / Tag", "default": "Schritt 01" },
-        { "type": "text", "id": "title", "label": "Titel", "default": "Prozess-Audit & Architektur" },
-        { "type": "textarea", "id": "text", "label": "Beschreibung", "default": "Wir identifizieren Ihre größten Zeitfresser und definieren klare Input- und Output-Regeln für den KI-Agent." }
+        { "type": "text", "id": "eyebrow", "label": "Schritt", "default": "SCHRITT 01" },
+        { "type": "text", "id": "title", "label": "Titel", "default": "Auswählen & Bezahlen" },
+        { "type": "textarea", "id": "text", "label": "Beschreibung", "default": "Du legst einen oder mehrere KI-Mitarbeiter im passenden Umfang in den Warenkorb und bezahlst direkt über Shopify." }
       ]
     }
   ],
   "presets": [
-    {
-      "name": "Mehrspaltig / Prozess",
-      "settings": { "color_scheme": "scheme-1" },
-      "blocks": [
-        { "type": "column", "settings": { "eyebrow": "Schritt 01", "title": "Prozess-Audit & Architektur", "text": "Wir identifizieren Ihre größten Zeitfresser und definieren klare Schnittstellen sowie Qualitätsregeln." } },
-        { "type": "column", "settings": { "eyebrow": "Schritt 02", "title": "Entwicklung & Integration", "text": "Ich baue und trainiere Ihren KI-Mitarbeiter auf Ihre Datenbasis und verknüpfe ihn mit Ihren bestehenden Tools." } },
-        { "type": "column", "settings": { "eyebrow": "Schritt 03", "title": "Go-Live & Team-Übergabe", "text": "Nach ausführlichen Tests geht Ihr KI-Agent live – inklusive Dokumentation und Einweisung Ihres Teams." } }
-      ]
-    }
+    { "name": "Ablauf & Prozess (4 Schritte)", "settings": { "color_scheme": "scheme-1" } }
   ]
 }
 {% endschema %}

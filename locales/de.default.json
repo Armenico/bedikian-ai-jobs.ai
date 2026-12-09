@@ -1,0 +1,21 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_text": "Direkt zum Inhalt springen"
+    }
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "In den Warenkorb legen",
+      "sold_out": "Aktuell ausgelastet",
+      "unavailable": "Nicht verfügbar"
+    }
+  },
+  "sections": {
+    "cart": {
+      "title": "Dein ausgewählter KI-Warenkorb",
+      "empty": "Noch kein KI-Mitarbeiter im Warenkorb.",
+      "checkout": "Zur Kasse & Onboarding starten"
+    }
+  }
+}

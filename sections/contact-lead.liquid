@@ -1,4 +1,4 @@
-<section id="projekt-anfrage" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-2' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+<section id="projekt-anfrage" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-1' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="container" style="max-width: 820px;">
     <div class="section-header text-center">
       <div class="badge-pill">{{ section.settings.badge_text }}</div>
@@ -9,7 +9,7 @@
       {% form 'contact', id: 'ContactForm' %}
         {% if form.posted_successfully? %}
           <div style="padding: 16px; border-radius: 10px; border: 1px solid var(--color-accent-secondary); margin-bottom: 20px;">
-            Danke! Deine Vormerkung ist eingegangen.
+            Vielen Dank! Deine Beratungsanfrage ist eingegangen. Unser Team meldet sich kurzfristig mit Terminvorschlägen bei dir.
           </div>
         {% endif %}
         {% if form.errors %}
@@ -27,13 +27,19 @@
             <input type="email" id="ContactForm-email" name="contact[email]" required placeholder="name@unternehmen.de" class="theme-input">
           </div>
         </div>
-        <div style="margin-bottom: 16px;">
-          <label for="ContactForm-company" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Unternehmen & Branche</label>
-          <input type="text" id="ContactForm-company" name="contact[company]" placeholder="Name deines Unternehmens (optional)" class="theme-input">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+          <div>
+            <label for="ContactForm-company" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Unternehmen & Branche *</label>
+            <input type="text" id="ContactForm-company" name="contact[company]" required placeholder="z. B. Getränkehandel / Bau / Studio" class="theme-input">
+          </div>
+          <div>
+            <label for="ContactForm-role" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Interessante KI-Rolle(n)</label>
+            <input type="text" id="ContactForm-role" name="contact[role]" placeholder="z. B. Judith, Nora oder Daria" class="theme-input">
+          </div>
         </div>
         <div style="margin-bottom: 22px;">
-          <label for="ContactForm-body" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Deine Wunschrolle *</label>
-          <textarea id="ContactForm-body" name="contact[body]" rows="5" required placeholder="Welche Rolle interessiert dich?" class="theme-input"></textarea>
+          <label for="ContactForm-body" class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Eure Fragen oder Anforderungen *</label>
+          <textarea id="ContactForm-body" name="contact[body]" rows="5" required placeholder="Du möchtest noch nicht direkt im Shop bestellen? Beschreibe kurz eure Abläufe für eine individuelle Beratung..." class="theme-input"></textarea>
         </div>
         <button type="submit" class="btn-primary" style="width: 100%;">{{ section.settings.submit_label }}</button>
       {% endform %}
@@ -42,18 +48,18 @@
 </section>
 {% schema %}
 {
-  "name": "Kontakt & Lead-Formular",
+  "name": "Individuelle Beratung",
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
-    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Direkter Draht zum Gründer" },
-    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Starten wir mit Ihrem ersten KI-Mitarbeiter." },
-    { "type": "textarea", "id": "description", "label": "Beschreibung", "default": "Senden Sie Ihre Konfiguration oder schildern Sie kurz Ihren Engpass. Ich melde mich persönlich innerhalb von 24 Stunden." },
-    { "type": "text", "id": "submit_label", "label": "Absenden-Button Text", "default": "Unverbindliche Projektanfrage absenden" },
-    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 88 },
-    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 88 }
+    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Alternative zum Direktkauf" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Noch unsicher? Individuelle KI-Beratung buchen." },
+    { "type": "textarea", "id": "description", "label": "Beschreibung", "default": "Alle Preise stehen transparent auf der Seite. Wenn du dennoch vorab klären möchtest, welche KI-Mitarbeiter in deinem Betrieb am meisten Kosten sparen, vereinbare hier ein unverbindliches Beratungsgespräch." },
+    { "type": "text", "id": "submit_label", "label": "Absenden-Button", "default": "Kostenfreie Erstberatung anfragen" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 84 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 84 }
   ],
   "presets": [
-    { "name": "Kontakt & Lead-Formular", "settings": { "color_scheme": "scheme-2" } }
+    { "name": "Individuelle Beratung", "settings": { "color_scheme": "scheme-1" } }
   ]
 }
 {% endschema %}

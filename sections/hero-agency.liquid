@@ -1,57 +1,88 @@
 <section class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-1' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="container hero-grid">
     <div>
-      {% if section.settings.badge_text != blank %}
-        <div class="badge-pill"><span>{{ section.settings.badge_text }}</span></div>
-      {% endif %}
-      <h1 class="hero-title">{{ section.settings.headline_prefix }} <span class="accent-text">{{ section.settings.headline_highlight }}</span></h1>
+      <div class="badge-pill"><span>{{ section.settings.badge_text }}</span></div>
+      <h1 class="hero-title">{{ section.settings.headline_prefix }}<span class="accent-text">{{ section.settings.headline_highlight }}</span></h1>
       <p class="hero-subtitle">{{ section.settings.subheadline }}</p>
       <div class="hero-actions">
-        <a href="{{ section.settings.primary_btn_link | default: '#konfigurator' }}" class="btn-primary">{{ section.settings.primary_btn_label }}</a>
-        <a href="{{ section.settings.secondary_btn_link | default: '#ki-mitarbeiter' }}" class="btn-secondary">{{ section.settings.secondary_btn_label }}</a>
+        <a href="#ki-mitarbeiter" class="btn-primary">{{ section.settings.primary_btn_label }}</a>
+        <a href="#projekt-anfrage" class="btn-secondary">{{ section.settings.secondary_btn_label }}</a>
       </div>
       <div class="trust-strip">
-        <div class="trust-item"><strong>{{ section.settings.stat_1_num }}</strong><span>{{ section.settings.stat_1_label }}</span></div>
-        <div class="trust-item"><strong>{{ section.settings.stat_2_num }}</strong><span>{{ section.settings.stat_2_label }}</span></div>
-        <div class="trust-item"><strong>{{ section.settings.stat_3_num }}</strong><span>{{ section.settings.stat_3_label }}</span></div>
+        <div class="trust-item"><strong>Bis 2.500 €/Mo.</strong><span>Personalkosten sparen pro Rolle</span></div>
+        <div class="trust-item"><strong>+4.500–12.000 €</strong><span>Umsatzpotenzial (SEO & SEA)</span></div>
+        <div class="trust-item"><strong>Ab 490 €</strong><span>Sofort sichtbare Festpreise</span></div>
       </div>
     </div>
 
-    {% if section.settings.show_live_monitor %}
-    <div class="agent-monitor"><div class="monitor-header"><strong>Dein KI-Team</strong><span>In Planung</span></div><a class="agent-row" style="text-decoration:none;color:inherit" href="#rolle-judith"><span aria-hidden="true" style="font-size:2rem">👩🏻‍💼</span><div class="agent-row-info" style="flex:1"><h4>Judith</h4><p>KI-Bürokraft</p></div><span aria-hidden="true">↗</span></a><a class="agent-row" style="text-decoration:none;color:inherit" href="#rolle-nora"><span aria-hidden="true" style="font-size:2rem">👩🏽‍💻</span><div class="agent-row-info" style="flex:1"><h4>Nora</h4><p>KI-SEO-Managerin</p></div><span aria-hidden="true">↗</span></a><a class="agent-row" style="text-decoration:none;color:inherit" href="#rolle-stella"><span aria-hidden="true" style="font-size:2rem">👩🏼‍💻</span><div class="agent-row-info" style="flex:1"><h4>Stella</h4><p>KI-SEA-Managerin</p></div><span aria-hidden="true">↗</span></a><a class="agent-row" style="text-decoration:none;color:inherit" href="#rolle-mila"><span aria-hidden="true" style="font-size:2rem">👩🏽‍🎨</span><div class="agent-row-info" style="flex:1"><h4>Mila</h4><p>KI-Grafikdesignerin</p></div><span aria-hidden="true">↗</span></a></div>
-    {% elsif section.settings.hero_image != blank %}
-      <div>
-        {{ section.settings.hero_image | image_url: width: 900 | image_tag: style: 'width: 100%; height: auto; border-radius: var(--card-radius); border: 1px solid var(--color-border);' }}
+    <div class="agent-monitor">
+      <div class="monitor-header">
+        <span><strong>ROI-ÜBERSICHT</strong> · KI-Agenten für Unternehmen</span>
+        <span class="status-live"><span class="pulse-dot"></span> Direkt buchbar</span>
       </div>
-    {% endif %}
+
+      <div class="agent-row">
+        <div class="agent-row-info">
+          <h4>Judith – KI-Bürokraft</h4>
+          <p>Wochenübersichten, Fristen & wiederkehrende Checklisten</p>
+        </div>
+        <div class="agent-metric">
+          ~2.400 € / Mo.<br>
+          <span class="muted-text" style="font-weight: 400;">Kostenersparnis</span>
+        </div>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-row-info">
+          <h4>Nora – KI-SEO-Managerin</h4>
+          <p>Wöchentlicher Seiten-Check & priorisierte SEO-Maßnahmen</p>
+        </div>
+        <div class="agent-metric">
+          +4.500–12.000 €<br>
+          <span class="muted-text" style="font-weight: 400;">Umsatzpotenzial</span>
+        </div>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-row-info">
+          <h4>Simon – KI-Kampagnenmanager</h4>
+          <p>Prüft Preise, Rabattcodes & Links vor jedem Aktionsstart</p>
+        </div>
+        <div class="agent-metric">
+          +18 % Conversion<br>
+          <span class="muted-text" style="font-weight: 400;">Fehlerfrei live</span>
+        </div>
+      </div>
+
+      <div class="agent-row">
+        <div class="agent-row-info">
+          <h4>Paul – KI-Projektassistenz</h4>
+          <p>Projektstatus & Entscheidungslisten für Bau, Handel & Service</p>
+        </div>
+        <div class="agent-metric">
+          ~2.500 € / Mo.<br>
+          <span class="muted-text" style="font-weight: 400;">Zeitgewinn</span>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 {% schema %}
 {
-  "name": "Hero Sektion (Agentur)",
+  "name": "Hero Sektion (SEO)",
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
-    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Enterprise IT-Architektur × Autonome KI-Agents" },
-    { "type": "text", "id": "headline_prefix", "label": "Überschrift Teil 1", "default": "Digitale Mitarbeiter, die Ihr Unternehmen " },
-    { "type": "text", "id": "headline_highlight", "label": "Überschrift Akzentfarbe", "default": "eigenständig skalieren." },
-    { "type": "textarea", "id": "subheadline", "label": "Untertitel", "default": "Ich verbinde jahrelange Enterprise-Software-Erfahrung aus Banken- und Versicherungsprojekten (u. a. adesso SE & VR Banking App) mit praxiserprobten, autonomen KI-Agents, mit denen ich selbst eine virale Marke aufgebaut habe." },
-    { "type": "text", "id": "primary_btn_label", "label": "Primärer Button Text", "default": "Festpreis pro KI-Agent berechnen" },
-    { "type": "url", "id": "primary_btn_link", "label": "Primärer Button Link" },
-    { "type": "text", "id": "secondary_btn_label", "label": "Sekundärer Button Text", "default": "KI-Fachexperten ansehen" },
-    { "type": "url", "id": "secondary_btn_link", "label": "Sekundärer Button Link" },
-    { "type": "checkbox", "id": "show_live_monitor", "label": "Live KI-Mitarbeiter Monitor anzeigen", "default": true },
-    { "type": "image_picker", "id": "hero_image", "label": "Alternativ-Bild (wenn Monitor aus)" },
-    { "type": "text", "id": "stat_1_num", "label": "Kennzahl 1", "default": "12 Mio.+" },
-    { "type": "text", "id": "stat_1_label", "label": "Kennzahl 1 Text", "default": "App-Downloads (VR Banking)" },
-    { "type": "text", "id": "stat_2_num", "label": "Kennzahl 2", "default": "1 Mio.+" },
-    { "type": "text", "id": "stat_2_label", "label": "Kennzahl 2 Text", "default": "Organische Views durch KI" },
-    { "type": "text", "id": "stat_3_num", "label": "Kennzahl 3", "default": "100 %" },
-    { "type": "text", "id": "stat_3_label", "label": "Kennzahl 3 Text", "default": "Transparente Festpreise" },
-    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 88 },
-    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 88 }
+    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "KI-Mitarbeiter & KI-Agenten für Unternehmen" },
+    { "type": "text", "id": "headline_prefix", "label": "H1 Überschrift Teil 1", "default": "KI-Mitarbeiter für Unternehmen – " },
+    { "type": "text", "id": "headline_highlight", "label": "H1 Akzent (Gold)", "default": "zum transparenten Festpreis." },
+    { "type": "textarea", "id": "subheadline", "label": "SEO-Untertitel", "default": "Senke laufende Mitarbeiterkosten im Büro und steigere deinen Umsatz im Marketing: Wähle deine digitalen KI-Mitarbeiter direkt zu sichtbaren Preisen aus. Wir liefern ein erprobtes Grundgerüst und passen es im Onboarding individuell an deine Branche an." },
+    { "type": "text", "id": "primary_btn_label", "label": "Primärer Button", "default": "KI-Mitarbeiter & Preise ansehen" },
+    { "type": "text", "id": "secondary_btn_label", "label": "Sekundärer Button", "default": "Individuelle Beratung buchen" },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 84 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 64 }
   ],
   "presets": [
-    { "name": "Hero Sektion (Agentur)", "settings": { "color_scheme": "scheme-1" } }
+    { "name": "Hero Sektion (SEO)", "settings": { "color_scheme": "scheme-1" } }
   ]
 }
 {% endschema %}

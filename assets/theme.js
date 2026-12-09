@@ -1,4 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
+  // 1. Category Filter
   const filterBtns = document.querySelectorAll('.filter-btn');
   const agentCards = document.querySelectorAll('.agent-card');
 
@@ -8,147 +9,105 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
       const filter = btn.dataset.filter;
       agentCards.forEach(card => {
-        card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'block' : 'none';
+        card.style.display = (filter === 'all' || card.dataset.category === filter) ? 'flex' : 'none';
       });
     });
   });
 
-  const sizeBtns = document.querySelectorAll('.size-option');
-  const agentCheckboxes = document.querySelectorAll('.agent-config-input');
-  const totalDisplay = document.getElementById('config-total-price');
-  const monthlyDisplay = document.getElementById('config-monthly-price');
-  const discountDisplay = document.getElementById('config-discount-badge');
-  const roiDisplay = document.getElementById('config-roi-hours');
-  const checkoutBtn = document.getElementById('shopify-checkout-trigger');
-
-  let multiplier = 1.0;
-  let sizeLabel = 'Solo / KMU (1–15 MA)';
-
-  function recalculatePricing() {
-    if (!totalDisplay) return;
-    let baseSum = 0;
-    let totalHoursSaved = 0;
-    let count = 0;
-    const selectedNames = [];
-
-    agentCheckboxes.forEach(cb => {
-      const row = cb.closest('.config-checkbox-row');
-      if (cb.checked) {
-        row.classList.add('selected');
-        baseSum += parseFloat(cb.dataset.price || 0);
-        totalHoursSaved += parseInt(cb.dataset.hours || 0, 10);
-        count++;
-        selectedNames.push(cb.dataset.name);
-      } else {
-        row.classList.remove('selected');
+  // 2. Live Price Display Update when customer switches Package Tier on a KI-Mitarbeiter card
+  document.querySelectorAll('.card-tier-select').forEach(select => {
+    select.addEventListener('change', () => {
+      const card = select.closest('.agent-card');
+      const priceEl = card?.querySelector('.dynamic-card-price');
+      const selectedOpt = select.options[select.selectedIndex];
+      if (priceEl && selectedOpt) {
+        priceEl.textContent = selectedOpt.dataset.price + ' €';
       }
     });
+  });
 
-    let discountRate = 0;
-    if (count === 2) discountRate = 0.10;
-    if (count >= 3) discountRate = 0.15;
+  // 3. Direct Add to Shopify Cart (resolves exact Variant Index 0/1/2 from Shopify Product Handle)
+  const toast = document.getElementById('cart-toast');
+  const toastText = document.getElementById('cart-toast-text');
+  const headerCartCount = document.getElementById('header-cart-count');
 
-    const rawSetup = baseSum * multiplier;
-    const finalSetup = Math.round(rawSetup * (1 - discountRate));
-    const monthlyCare = count > 0 ? Math.round((190 * count) * (multiplier === 1.8 ? 1.4 : 1)) : 0;
-
-    totalDisplay.textContent = finalSetup.toLocaleString('de-DE') + ' €';
-    if (monthlyDisplay) monthlyDisplay.textContent = monthlyCare.toLocaleString('de-DE') + ' € / Monat';
-    if (roiDisplay) roiDisplay.textContent = '~' + Math.round(totalHoursSaved * (multiplier === 1 ? 1 : 1.35)) + ' Std. / Monat';
-    if (discountDisplay) {
-      if (discountRate > 0) {
-        discountDisplay.style.display = 'inline-block';
-        discountDisplay.textContent = `Paket-Rabatt: -${Math.round(discountRate * 100)} % aktiv`;
-      } else {
-        discountDisplay.style.display = 'none';
-      }
-    }
-
-    if (checkoutBtn) {
-      checkoutBtn.dataset.summary = JSON.stringify({
-        companySize: sizeLabel,
-        agents: selectedNames,
-        setupTotal: finalSetup,
-        monthlyCare: monthlyCare
-      });
-    }
+  function showToast(message) {
+    if (!toast || !toastText) return;
+    toastText.textContent = message;
+    toast.classList.add('show');
+    setTimeout(() => { toast.classList.remove('show'); }, 5500);
   }
 
-  sizeBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      sizeBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      multiplier = parseFloat(btn.dataset.multiplier || '1.0');
-      sizeLabel = btn.dataset.label || '';
-      recalculatePricing();
-    });
-  });
+  document.querySelectorAll('.add-role-to-cart').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const card = btn.closest('.agent-card');
+      const tierSelect = card?.querySelector('.card-tier-select');
+      const tierIndex = tierSelect ? parseInt(tierSelect.value, 10) : 0;
+      const tierLabel = tierSelect ? tierSelect.options[tierSelect.selectedIndex].dataset.tierName : 'Starter (Grundgerüst)';
+      const tierPrice = tierSelect ? tierSelect.options[tierSelect.selectedIndex].dataset.price : '';
 
-  agentCheckboxes.forEach(cb => cb.addEventListener('change', recalculatePricing));
+      const roleName = btn.dataset.roleName || 'KI-Mitarbeiter';
+      const productHandle = btn.dataset.productHandle || '';
+      let variantId = (btn.dataset.variantId || '').trim();
+      const originalText = btn.textContent;
 
-  document.querySelectorAll('.quick-select-agent').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetId = btn.dataset.target;
-      const checkbox = document.getElementById(targetId);
-      if (checkbox) {
-        checkbox.checked = true;
-        recalculatePricing();
-        document.getElementById('konfigurator')?.scrollIntoView({ behavior: 'smooth' });
-      }
-    });
-  });
+      btn.disabled = true;
+      btn.textContent = 'Wird hinzugefügt...';
 
-  if (checkoutBtn) {
-    checkoutBtn.addEventListener('click', async () => {
-      const payload = JSON.parse(checkoutBtn.dataset.summary || '{}');
-      if (!payload.agents || payload.agents.length === 0) {
-        alert('Bitte wählen Sie mindestens einen KI-Mitarbeiter im Konfigurator aus.');
-        return;
-      }
-
-      const items = [];
-      agentCheckboxes.forEach(cb => {
-        if (cb.checked && cb.dataset.variantId && cb.dataset.variantId.trim() !== '') {
-          items.push({
-            id: parseInt(cb.dataset.variantId.trim(), 10),
-            quantity: 1,
-            properties: {
-              'Unternehmensgröße': payload.companySize,
-              'Kalkuliertes Setup': payload.setupTotal + ' €'
+      try {
+        if (!variantId && productHandle && window.Shopify && window.Shopify.routes) {
+          const prodRes = await fetch(`${window.Shopify.routes.root}products/${productHandle}.js`);
+          if (prodRes.ok) {
+            const prodData = await prodRes.json();
+            if (prodData && prodData.variants && prodData.variants.length > 0) {
+              const chosenVariant = prodData.variants[tierIndex] || prodData.variants[0];
+              variantId = String(chosenVariant.id);
             }
-          });
+          }
         }
-      });
 
-      if (items.length > 0 && window.Shopify && window.Shopify.routes) {
-        try {
-          checkoutBtn.textContent = 'Wird in Shopify Warenkorb gelegt...';
-          const res = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+        if (variantId && window.Shopify && window.Shopify.routes) {
+          const addRes = await fetch(`${window.Shopify.routes.root}cart/add.js`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ items })
+            body: JSON.stringify({
+              items: [{
+                id: parseInt(variantId, 10),
+                quantity: 1,
+                properties: {
+                  'KI-Mitarbeiter': roleName,
+                  'Gewählter Umfang': tierLabel,
+                  'Onboarding & Review': 'Inklusive'
+                }
+              }]
+            })
           });
-          if (res.ok) {
-            window.location.href = '/checkout';
+
+          if (addRes.ok) {
+            const cartRes = await fetch(`${window.Shopify.routes.root}cart.js`);
+            if (cartRes.ok && headerCartCount) {
+              const cartData = await cartRes.json();
+              headerCartCount.textContent = `Warenkorb (${cartData.item_count})`;
+            }
+            btn.textContent = '✓ Im Warenkorb';
+            showToast(`${roleName} (${tierLabel}) liegt im Warenkorb.`);
+            setTimeout(() => {
+              btn.disabled = false;
+              btn.textContent = originalText;
+            }, 1800);
             return;
           }
-        } catch (e) {
-          console.warn('Shopify Cart Fallback aktiv:', e);
         }
-      }
 
-      const noteField = document.getElementById('ContactForm-body');
-      const contactSection = document.getElementById('projekt-anfrage');
-      if (noteField && contactSection) {
-        noteField.value = `KI-Agentur Anfrage (Festpreis-Konfiguration):\n` +
-          `- Unternehmensgröße: ${payload.companySize}\n` +
-          `- Gewählte KI-Mitarbeiter: ${payload.agents.join(', ')}\n` +
-          `- Geschätzter Festpreis (Setup): ${payload.setupTotal} € netto\n` +
-          `- Optionaler Betrieb & Monitoring: ${payload.monthlyCare} € / Monat`;
-        contactSection.scrollIntoView({ behavior: 'smooth' });
+        // Fallback only if CSV products are not yet imported in Shopify Admin
+        btn.disabled = false;
+        btn.textContent = originalText;
+        alert(`Hinweis für Shop-Admin: Bitte importiere die Datei "shopify-produkte-ki-mitarbeiter-v2.csv" unter Shopify -> Produkte -> Importieren, damit "${roleName}" (${tierPrice} €) direkt im Warenkorb ausgecheckt werden kann.`);
+      } catch (err) {
+        console.error('Warenkorb-Fehler:', err);
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
     });
-  }
-
-  recalculatePricing();
+  });
 });

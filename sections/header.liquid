@@ -9,22 +9,17 @@
       {% endif %}
     </a>
     <nav class="nav-links" aria-label="Hauptnavigation">
-      {% if section.settings.menu != blank %}
-        {% for link in section.settings.menu.links %}
-          <a href="{{ link.url }}">{{ link.title }}</a>
-        {% endfor %}
-      {% else %}
-        <a href="{{ routes.root_url }}#ki-mitarbeiter">KI-Mitarbeiter</a>
-        <a href="{{ routes.root_url }}#track-record">Über uns</a>
-        <a href="{{ routes.root_url }}#einfuehrung">Ablauf</a>
-        <a href="{{ routes.root_url }}#projekt-anfrage">Kontakt</a>
-      {% endif %}
+      <a href="{{ routes.root_url }}#ki-mitarbeiter">KI-Mitarbeiter</a>
+      <a href="{{ routes.root_url }}#ablauf">Ablauf</a>
+      <a href="{{ routes.root_url }}#preise">Festpreise</a>
+      <a href="{{ routes.root_url }}#referenzen">Referenzen</a>
+      <a href="{{ routes.root_url }}#faq">FAQ</a>
     </nav>
     <div style="display: flex; align-items: center; gap: 12px;">
-      {% if cart.item_count > 0 %}
-        <a href="{{ routes.cart_url }}" class="btn-secondary" style="padding: 10px 16px; font-size: 13px;">Auswahl ({{ cart.item_count }})</a>
-      {% endif %}
-      <a href="{% if section.settings.cta_link != blank %}{{ section.settings.cta_link }}{% else %}{{ routes.root_url }}#ki-mitarbeiter{% endif %}" class="btn-primary" style="padding: 10px 20px; font-size: 14px;">{{ section.settings.cta_label }}</a>
+      <a href="{{ routes.cart_url }}" id="header-cart-count" class="btn-secondary" style="padding: 10px 16px; font-size: 13px;">
+        Warenkorb ({{ cart.item_count }})
+      </a>
+      <a href="#projekt-anfrage" class="btn-primary" style="padding: 10px 18px; font-size: 13.5px;">Beratung buchen</a>
     </div>
   </div>
 </header>
@@ -34,10 +29,7 @@
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
     { "type": "image_picker", "id": "logo", "label": "Logo-Bild (optional)" },
-    { "type": "text", "id": "logo_text", "label": "Markenname (falls kein Logo-Bild)", "default": "BEDIKIAN.AI" },
-    { "type": "link_list", "id": "menu", "label": "Navigationsmenü (optional)" },
-    { "type": "text", "id": "cta_label", "label": "Button-Text", "default": "KI-Team entdecken" },
-    { "type": "url", "id": "cta_link", "label": "Button-Link" }
+    { "type": "text", "id": "logo_text", "label": "Markenname", "default": "WORKFORCE.AI" }
   ]
 }
 {% endschema %}

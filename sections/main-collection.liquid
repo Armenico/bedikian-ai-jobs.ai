@@ -1,22 +1,23 @@
 <section class="shopify-section-wrapper color-scheme-1 section-spacing">
   <div class="container">
     <div class="section-header">
-      <div class="badge-pill">KI-Lösungen</div>
-      <h2>{{ collection.title | default: 'Unsere KI-Mitarbeiter' }}</h2>
+      <div class="badge-pill">KI-Mitarbeiter Katalog</div>
+      <h2>{{ collection.title | default: 'Alle KI-Mitarbeiter zum Festpreis' }}</h2>
       <p>{{ collection.description }}</p>
     </div>
     <div class="grid-3">
       {% for product in collection.products %}
         <div class="theme-card">
           <h3>{{ product.title }}</h3>
-          <p class="muted-text" style="margin: 12px 0 20px;">{{ product.description | strip_html | truncate: 140 }}</p>
-          <a href="{{ product.url }}" class="btn-primary">Details & Festpreis ansehen</a>
+          <div class="accent-text" style="font-weight: 800; font-size: 18px; margin: 8px 0;">ab {{ product.price_min | money }}</div>
+          <p class="muted-text" style="margin: 10px 0 20px;">{{ product.description | strip_html | truncate: 140 }}</p>
+          <a href="{{ product.url }}" class="btn-primary">Umfang wählen & bestellen</a>
         </div>
       {% else %}
         <div class="theme-card">
-          <h3>KI-Belegschaft individuell zusammenstellen</h3>
-          <p class="muted-text" style="margin: 12px 0 20px;">Nutzen Sie unseren Festpreis-Konfigurator auf der Startseite.</p>
-          <a href="{{ routes.root_url }}#konfigurator" class="btn-primary">Zum Konfigurator</a>
+          <h3>Alle 15 KI-Mitarbeiter auf der Startseite entdecken</h3>
+          <p class="muted-text" style="margin: 12px 0 20px;">Wähle den passenden Umfang direkt auf der Karte und lege deine Rollen in den Warenkorb.</p>
+          <a href="{{ routes.root_url }}#ki-mitarbeiter" class="btn-primary">Zum KI-Team</a>
         </div>
       {% endfor %}
     </div>

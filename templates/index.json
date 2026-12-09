@@ -3,470 +3,511 @@
     "hero": {
       "type": "hero-agency",
       "settings": {
-        "color_scheme": "scheme-1",
-        "badge_text": "BEDIKIAN.AI · Digitale Rollen",
-        "headline_prefix": "KI-Mitarbeiter für",
-        "headline_highlight": "dein Unternehmen.",
-        "subheadline": "Judith organisiert dein Büro. Nora prüft deine Sichtbarkeit bei Google. Mila bereitet deine Kampagnenmotive auf. Entdecke die geplanten Rollen und merke deinen Favoriten vor.",
-        "primary_btn_label": "KI-Team entdecken",
-        "primary_btn_link": "#ki-mitarbeiter",
-        "secondary_btn_label": "So funktioniert’s",
-        "secondary_btn_link": "#einfuehrung",
-        "stat_1_num": "24",
-        "stat_1_label": "Geplante Rollen",
-        "stat_2_num": "5",
-        "stat_2_label": "Arbeitsbereiche",
-        "stat_3_num": "1:1",
-        "stat_3_label": "Persönliche Einführung"
+        "color_scheme": "scheme-1"
+      }
+    },
+    "trustify": {
+      "type": "trustify-bar",
+      "settings": {
+        "color_scheme": "scheme-1"
       }
     },
     "catalog": {
       "type": "agent-catalog",
       "settings": {
-        "color_scheme": "scheme-2",
-        "badge_text": "Rollenkatalog",
-        "heading": "Wer passt in dein Team?",
-        "description": "Wähle einen Arbeitsbereich und entdecke die Aufgaben der einzelnen KI-Mitarbeiter. Alle gezeigten Rollen sind in Planung. Deine Vormerkung ist kostenlos und unverbindlich."
+        "color_scheme": "scheme-2"
       },
       "blocks": {
-        "judith": {
+        "r_judith": {
           "type": "agent",
           "settings": {
+            "category": "buero",
+            "category_label": "Büro & Organisation",
+            "accent_color": "#10B981",
             "title": "Judith – KI-Bürokraft",
-            "avatar": "👩🏻‍💼",
-            "category_label": "Büro",
-            "roi_badge": "In Planung",
-            "description": "Ordnet offene Aufgaben und bereitet montags deine Wochenübersicht mit Fristen und Checklisten vor.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "persona_traits": "Erfahren, ruhig, organisiert",
+            "description": "Erstellt aus freigegebenen Vorlagen wiederkehrende Aufgaben und Checklisten, erinnert an Fristen und liefert montags eine klare Wochenübersicht.",
+            "cost_savings": "~2.400 € / Monat",
+            "revenue_impact": "+20 Std. Fokuszeit/Wo.",
+            "task_1": "Montags-Wochenübersicht & Fristenerinnerungen",
+            "task_2": "Wiederkehrende Checklisten aus Vorlagen",
+            "task_3": "Individuell auf euer Aufgabenboard angepasst",
+            "price_starter": 490,
+            "product_handle": "judith-ki-buerokraft"
           }
         },
-        "nora": {
+        "r_nora": {
           "type": "agent",
           "settings": {
+            "category": "marketing",
+            "category_label": "Marketing · KI-SEO-Agent",
+            "accent_color": "#38BDF8",
             "title": "Nora – KI-SEO-Managerin",
-            "avatar": "👩🏽‍💻",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Prüft die Sichtbarkeit deiner Seiten und erstellt eine priorisierte Liste mit SEO-Maßnahmen.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "persona_traits": "Analytisch, aufmerksam, erklärt verständlich",
+            "description": "Prüft jede Woche eure wichtigsten Angebotsseiten auf Google-Sichtbarkeit, priorisiert SEO-Maßnahmen und verfolgt umgesetzte Optimierungen.",
+            "cost_savings": "~1.800 € Agenturkosten",
+            "revenue_impact": "+4.500 € – 12.000 € / Mo.",
+            "task_1": "Wöchentlicher SEO-Prioritätenbericht & OnPage-Check",
+            "task_2": "Kontrolle umgesetzter Ranking-Maßnahmen",
+            "task_3": "Auf eure Branchen-Keywords & Region trainiert",
+            "price_starter": 590,
+            "product_handle": "nora-ki-seo-managerin"
           }
         },
-        "stella": {
+        "r_stella": {
           "type": "agent",
           "settings": {
+            "category": "marketing",
+            "category_label": "Marketing · Google Ads (SEA)",
+            "accent_color": "#EF4444",
             "title": "Stella – KI-SEA-Managerin",
-            "avatar": "👩🏼‍💻",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Beobachtet Google Ads und meldet Budgetabweichungen sowie Kampagnen mit auffälligen Ergebnissen.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "persona_traits": "Zahlenorientiert, direkt, entscheidungsfreudig",
+            "description": "Überwacht Google-Ads-Kampagnen, meldet Budgetabweichungen sofort und zeigt, welche Anzeigen oder Zielseiten mehr Umsatz bringen.",
+            "cost_savings": "~1.500 € Streuverluste",
+            "revenue_impact": "+25 % – 40 % mehr Leads",
+            "task_1": "Täglicher Budget- & ROAS-Wächter",
+            "task_2": "Frühwarnung bei schwachen Anzeigen & Zielseiten",
+            "task_3": "Individuelle Ziel-CPA- & Branchenregeln",
+            "price_starter": 690,
+            "product_handle": "stella-ki-sea-managerin"
           }
         },
-        "mila": {
+        "r_simon": {
           "type": "agent",
           "settings": {
-            "title": "Mila – KI-Grafikdesignerin",
-            "avatar": "👩🏽‍🎨",
-            "category_label": "Design",
-            "roi_badge": "In Planung",
-            "description": "Überträgt ein freigegebenes Motiv in passende Formate für Anzeigen, Newsletter und Social Media.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "simon": {
-          "type": "agent",
-          "settings": {
+            "category": "marketing",
+            "category_label": "Marketing · Kampagnen",
+            "accent_color": "#F59E0B",
             "title": "Simon – KI-Kampagnenmanager",
-            "avatar": "👨🏻‍💼",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Gleicht Preis, Rabattcode, Laufzeit und Zielseite in deinen Kampagnenmaterialien ab.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "persona_traits": "Strukturiert, präzise, vorausschauend",
+            "description": "Prüft vor jedem Aktionsstart, ob Preis, Rabattcode, Laufzeit und Zielseite in allen Werbemitteln und im Shop fehlerfrei übereinstimmen.",
+            "cost_savings": "~1.200 € Fehlerkosten",
+            "revenue_impact": "+18 % Conversion-Rate",
+            "task_1": "Qualitäts-Check vor jedem Kampagnenstart",
+            "task_2": "Abgleich von Preisen, Rabattcodes & Laufzeiten",
+            "task_3": "Individuell auf eure Aktionslogik angepasst",
+            "price_starter": 590,
+            "product_handle": "simon-ki-kampagnenmanager"
           }
         },
-        "vera": {
+        "r_vera": {
           "type": "agent",
           "settings": {
+            "category": "ecommerce",
+            "category_label": "Website & Qualitätskontrolle",
+            "accent_color": "#8B5CF6",
             "title": "Vera – KI-Webmasterin",
-            "avatar": "👩🏼‍🔧",
-            "category_label": "E-Commerce",
-            "roi_badge": "In Planung",
-            "description": "Prüft Buchungslinks, Handlungsaufforderungen und abgelaufene Aktionen auf deiner Website.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "persona_traits": "Zuverlässig, wachsam, gründlich",
+            "description": "Überwacht laufend eure Website und meldet defekte Buchungslinks, fehlende Kontaktbuttons oder abgelaufene Aktionen sofort.",
+            "cost_savings": "~1.100 € Support-Aufwand",
+            "revenue_impact": "0 € Verlust durch defekte Links",
+            "task_1": "Laufende Kontrolle aller Buchungs- & Bestellwege",
+            "task_2": "Meldung abgelaufener Banner & Aktionsseiten",
+            "task_3": "Individuelle Prüf-Checkliste für eure Website",
+            "price_starter": 490,
+            "product_handle": "vera-ki-webmasterin"
           }
         },
-        "paul": {
+        "r_daria": {
           "type": "agent",
           "settings": {
-            "title": "Paul – KI-Projektassistenz",
-            "avatar": "👨🏽‍💼",
-            "category_label": "Büro",
-            "roi_badge": "In Planung",
-            "description": "Fasst den Stand laufender Projekte zusammen und zeigt, wo eine Entscheidung aussteht.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "greta": {
-          "type": "agent",
-          "settings": {
-            "title": "Greta – KI-Wissensmanagerin",
-            "avatar": "👩🏻‍🏫",
-            "category_label": "Büro",
-            "roi_badge": "In Planung",
-            "description": "Ordnet freigegebene Arbeitsanleitungen und weist auf Widersprüche oder veraltete Angaben hin.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "clara": {
-          "type": "agent",
-          "settings": {
-            "title": "Clara – KI-Online-Redakteurin",
-            "avatar": "👩🏾‍💻",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Findet überholte Website-Texte und bereitet aktualisierte Entwürfe zur Freigabe vor.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "lena": {
-          "type": "agent",
-          "settings": {
-            "title": "Lena – KI-Social-Media-Managerin",
-            "avatar": "👩🏼‍🎤",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Macht aus deinen Angeboten einen Redaktionsplan mit Beitragsentwürfen für deine Kanäle.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "felix": {
-          "type": "agent",
-          "settings": {
-            "title": "Felix – KI-Präsentationsdesigner",
-            "avatar": "👨🏽‍🎨",
-            "category_label": "Design",
-            "roi_badge": "In Planung",
-            "description": "Entwirft aus deiner Gliederung und Markenvorlage einen Foliensatz.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "emma": {
-          "type": "agent",
-          "settings": {
-            "title": "Emma – KI-Shopmanagerin",
-            "avatar": "👩🏻‍💻",
-            "category_label": "E-Commerce",
-            "roi_badge": "In Planung",
-            "description": "Markiert fehlende Bilder, unvollständige Angaben und abgelaufene Aktionen im Shop.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "theo": {
-          "type": "agent",
-          "settings": {
-            "title": "Theo – KI-Marktanalyst",
-            "avatar": "👨🏾‍💻",
-            "category_label": "Analyse",
-            "roi_badge": "In Planung",
-            "description": "Dokumentiert Preis- und Angebotsänderungen auf ausgewählten Wettbewerbsseiten mit Quelle.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "ida": {
-          "type": "agent",
-          "settings": {
-            "title": "Ida – KI-Marketinganalystin",
-            "avatar": "👩🏽‍💼",
-            "category_label": "Analyse",
-            "roi_badge": "In Planung",
-            "description": "Verdichtet Marketingkennzahlen zu einem Wochenbericht mit den wichtigsten Veränderungen.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "pia": {
-          "type": "agent",
-          "settings": {
-            "title": "Pia – KI-Produkttexterin",
-            "avatar": "👩🏻‍🎨",
-            "category_label": "E-Commerce",
-            "roi_badge": "In Planung",
-            "description": "Erstellt aus deinen Produktdaten Beschreibungen, Kurztexte und Stichpunkte im Markenstil.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "anton": {
-          "type": "agent",
-          "settings": {
-            "title": "Anton – KI-Schlussredakteur",
-            "avatar": "👨🏼‍🏫",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Prüft Texte vor Veröffentlichung auf Schreibweise, Produktnamen und Preisangaben.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "ella": {
-          "type": "agent",
-          "settings": {
-            "title": "Ella – KI-Newsletter-Redakteurin",
-            "avatar": "👩🏾‍💼",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Schreibt zu jeder Aktion einen Entwurf mit Betreff, Vorschautext und Handlungsaufforderung.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "ben": {
-          "type": "agent",
-          "settings": {
-            "title": "Ben – KI-Mediengestalter",
-            "avatar": "👨🏻‍🎨",
-            "category_label": "Design",
-            "roi_badge": "In Planung",
-            "description": "Bereitet freigegebene Bilder in den gewünschten Maßen, Formaten und Dateinamen auf.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "finn": {
-          "type": "agent",
-          "settings": {
-            "title": "Finn – KI-Videoeditor",
-            "avatar": "👨🏾‍🎨",
-            "category_label": "Design",
-            "roi_badge": "In Planung",
-            "description": "Schneidet aus deinem Ausgangsvideo kurze Hochkantclips mit Untertiteln im Markenstil.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "livia": {
-          "type": "agent",
-          "settings": {
-            "title": "Livia – KI-Übersetzerin",
-            "avatar": "👩🏽‍🏫",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Überträgt Marketingtexte in die gewünschte Sprache und berücksichtigt dein Markenglossar.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
-          }
-        },
-        "daria": {
-          "type": "agent",
-          "settings": {
+            "category": "ecommerce",
+            "category_label": "Handel · Daten & Artikel",
+            "accent_color": "#06B6D4",
             "title": "Daria – KI-Datenmanagerin",
-            "avatar": "👩🏿‍💻",
-            "category_label": "E-Commerce",
-            "roi_badge": "In Planung",
-            "description": "Markiert doppelte Artikelnummern, fehlende Maße und uneinheitliche Einheiten in Produktlisten.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "persona_traits": "Genau, systematisch, detailverliebt",
+            "description": "Prüft Artikel- und Lieferantenlisten auf doppelte Artikelnummern, fehlende Gebinde-/Maßangaben und liefert eine sofort nutzbare Korrekturliste.",
+            "cost_savings": "~2.100 € Datenpflege",
+            "revenue_impact": "3x schnellere Artikel-Listung",
+            "task_1": "Prüfbericht für Dubletten, Gebinde & Einheiten",
+            "task_2": "Bereinigte CSV-/ERP-Listen ohne Handarbeit",
+            "task_3": "Auf euer Warenwirtschafts-Format zugeschnitten",
+            "price_starter": 590,
+            "product_handle": "daria-ki-datenmanagerin"
           }
         },
-        "oskar": {
+        "r_clara": {
           "type": "agent",
           "settings": {
-            "title": "Oskar – KI-Einkaufsassistent",
-            "avatar": "👨🏼‍💼",
-            "category_label": "Büro",
-            "roi_badge": "In Planung",
-            "description": "Vergleicht Lieferantenlisten und hebt Änderungen bei Preisen, Mindestmengen und Verpackungseinheiten hervor.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "category": "design",
+            "category_label": "Redaktion & Website-Texte",
+            "accent_color": "#F97316",
+            "title": "Clara – KI-Online-Redakteurin",
+            "persona_traits": "Sprachsicher, neugierig, detailgenau",
+            "description": "Spürt veraltete Angebote oder Leistungsbeschreibungen auf eurer Website auf und liefert fertige Textentwürfe mit Fundstelle zur Freigabe.",
+            "cost_savings": "~1.600 € Redaktionszeit",
+            "revenue_impact": "+15 % mehr Anfragen über Text",
+            "task_1": "Automatischer Check auf veraltete Website-Inhalte",
+            "task_2": "Freigabefertige Textentwürfe inkl. Fundstelle",
+            "task_3": "Trainiert auf eure Tonalität & Fachbegriffe",
+            "price_starter": 490,
+            "product_handle": "clara-ki-online-redakteurin"
           }
         },
-        "alma": {
+        "r_mila": {
           "type": "agent",
           "settings": {
-            "title": "Alma – KI-Schulungsredakteurin",
-            "avatar": "👩🏼‍🏫",
-            "category_label": "Büro",
-            "roi_badge": "In Planung",
-            "description": "Verwandelt Arbeitsanleitungen in kurze Lernmodule mit Wissensfragen.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "category": "design",
+            "category_label": "Design & Werbemittel",
+            "accent_color": "#EC4899",
+            "title": "Mila – KI-Grafikdesignerin",
+            "persona_traits": "Kreativ, präzise, markensicher",
+            "description": "Erstellt aus einem freigegebenen Motiv und Text passende Format-Varianten für Instagram, Newsletter und Anzeigen in eurem Marken-Design.",
+            "cost_savings": "~2.200 € Agentur-Grafik",
+            "revenue_impact": "3x schnellere Kampagnenstarts",
+            "task_1": "Format-Varianten für Feed, Story, Banner & Ads",
+            "task_2": "Exakte Einhaltung eurer Schriften & Farben",
+            "task_3": "Individuell auf eure Markenvorlagen eingerichtet",
+            "price_starter": 690,
+            "product_handle": "mila-ki-grafikdesignerin"
           }
         },
-        "liv": {
+        "r_lena": {
           "type": "agent",
           "settings": {
-            "title": "Liv – KI-Standortmarketing-Managerin",
-            "avatar": "👩🏾‍🎨",
-            "category_label": "Marketing",
-            "roi_badge": "In Planung",
-            "description": "Vergleicht Adressen, Öffnungszeiten und Buchungslinks deiner Filialseiten mit den freigegebenen Angaben.",
-            "task_1": "",
-            "task_2": "",
-            "task_3": ""
+            "category": "marketing",
+            "category_label": "Social Media & Reichweite",
+            "accent_color": "#A855F7",
+            "title": "Lena – KI-Social-Media-Managerin",
+            "persona_traits": "Ideenreich, strukturiert, markentreu",
+            "description": "Verwandelt eure aktuellen Angebote, Projekte oder Kurse in einen strukturierten Redaktionsplan samt fertigen Beitragsentwürfen.",
+            "cost_savings": "~1.900 € Content-Aufwand",
+            "revenue_impact": "+3.500 € – 9.000 € über Social",
+            "task_1": "Wöchentlicher Redaktionsplan für eure Kanäle",
+            "task_2": "Fertige Hook- & Caption-Entwürfe im Markenstil",
+            "task_3": "Individuell auf eure Branche & Zielgruppe trainiert",
+            "price_starter": 590,
+            "product_handle": "lena-ki-social-media-managerin"
+          }
+        },
+        "r_paul": {
+          "type": "agent",
+          "settings": {
+            "category": "buero",
+            "category_label": "Büro · Bau- & Projektstatus",
+            "accent_color": "#3B82F6",
+            "title": "Paul – KI-Projektassistenz",
+            "persona_traits": "Übersichtlich, klar, lösungsorientiert",
+            "description": "Fasst den Stand laufender Bau-, Kunden- oder Lieferprojekte zusammen und zeigt sofort, welche Punkte auf eine Entscheidung warten.",
+            "cost_savings": "~2.500 € Koordinationszeit",
+            "revenue_impact": "Keine Verzögerungen im Projekt",
+            "task_1": "Kompakter Wochenstatus über alle Projekte",
+            "task_2": "Klare Liste offener Freigaben & Engpässe",
+            "task_3": "Auf eure Projekt- & Baustellenstruktur angepasst",
+            "price_starter": 590,
+            "product_handle": "paul-ki-projektassistenz"
+          }
+        },
+        "r_greta": {
+          "type": "agent",
+          "settings": {
+            "category": "buero",
+            "category_label": "Büro · Wissensmanagement",
+            "accent_color": "#14B8A6",
+            "title": "Greta – KI-Wissensmanagerin",
+            "persona_traits": "Sorgfältig, logisch, strukturiert",
+            "description": "Ordnet freigegebene Arbeitsanleitungen sowie Prozessdokumente und meldet veraltete oder widersprüchliche Angaben im Betrieb.",
+            "cost_savings": "~1.700 € Einarbeitungszeit",
+            "revenue_impact": "50 % schnellere Team-Einarbeitung",
+            "task_1": "Saubere Struktur für SOPs & Arbeitsanleitungen",
+            "task_2": "Automatischer Widerspruchs- & Aktualitäts-Check",
+            "task_3": "Individuell auf eure Betriebsabläufe abgestimmt",
+            "price_starter": 590,
+            "product_handle": "greta-ki-wissensmanagerin"
+          }
+        },
+        "r_emma": {
+          "type": "agent",
+          "settings": {
+            "category": "ecommerce",
+            "category_label": "E-Commerce & Shop-Pflege",
+            "accent_color": "#22C55E",
+            "title": "Emma – KI-Shopmanagerin",
+            "persona_traits": "Aufmerksam, kundenorientiert, ordentlich",
+            "description": "Prüft euren Onlineshop auf fehlende Produktbilder, unvollständige Attribute, Preisauszeichnungen und abgelaufene Aktionen.",
+            "cost_savings": "~1.400 € Shop-Kontrolle",
+            "revenue_impact": "+15 % höhere Produkt-Conversion",
+            "task_1": "Wöchentlicher Shop- & Katalog-Qualitätsbericht",
+            "task_2": "Sofort-Check auf fehlende Bilder & Pflichtangaben",
+            "task_3": "Auf euer Shopsystem & Sortiment zugeschnitten",
+            "price_starter": 490,
+            "product_handle": "emma-ki-shopmanagerin"
+          }
+        },
+        "r_pia": {
+          "type": "agent",
+          "settings": {
+            "category": "design",
+            "category_label": "E-Commerce · Produkttexte",
+            "accent_color": "#EAB308",
+            "title": "Pia – KI-Produkttexterin",
+            "persona_traits": "Stilsicher, verkaufsstark, konsistent",
+            "description": "Erstellt aus Rohdaten und Lieferanteninfos verkaufsstarke Shoptexte, SEO-Kurzbeschreibungen und Nutzen-Stichpunkte im Markenstil.",
+            "cost_savings": "~2.000 € Texter-Honorare",
+            "revenue_impact": "+20 % mehr organischer Produkt-Traffic",
+            "task_1": "Verkaufsstarke Produkttexte & Bullet-Points",
+            "task_2": "SEO-optimierte Meta-Titel & Beschreibungen",
+            "task_3": "Exakt auf euer Markenwörterbuch eingerichtet",
+            "price_starter": 490,
+            "product_handle": "pia-ki-produkttexterin"
+          }
+        },
+        "r_finn": {
+          "type": "agent",
+          "settings": {
+            "category": "design",
+            "category_label": "Video · Reels & Shorts",
+            "accent_color": "#6366F1",
+            "title": "Finn – KI-Videoeditor",
+            "persona_traits": "Dynamisch, taktgenau, visuell",
+            "description": "Schneidet aus einem vorhandenen Produkt-, Studio- oder Projektvideo prägnante Hochkantclips mit Untertiteln im einheitlichen Markenstil.",
+            "cost_savings": "~2.300 € Videoschnitt",
+            "revenue_impact": "Bis zu 5x höhere Sichtbarkeit",
+            "task_1": "Fertige Reels, TikToks & Shorts aus Rohvideos",
+            "task_2": "Automatische Marken-Untertitel & Logo-Branding",
+            "task_3": "Auf euer Corporate Design angepasst",
+            "price_starter": 690,
+            "product_handle": "finn-ki-videoeditor"
+          }
+        },
+        "r_theo": {
+          "type": "agent",
+          "settings": {
+            "category": "ecommerce",
+            "category_label": "Einkauf & Marktpreise",
+            "accent_color": "#0EA5E9",
+            "title": "Theo – KI-Marktanalyst",
+            "persona_traits": "Objektiv, scharfsinnig, faktenbasiert",
+            "description": "Beobachtet ausgewählte Mitbewerber sowie Sortimentspreise und liefert wöchentlich klare Übersichten zu Preis- und Angebotsänderungen.",
+            "cost_savings": "~1.500 € Recherchezeit",
+            "revenue_impact": "Bessere Margen & Aktionspreise",
+            "task_1": "Wöchentlicher Preis- & Angebots-Monitor mit Quellen",
+            "task_2": "Frühwarnung bei Sortiments-Änderungen am Markt",
+            "task_3": "Individuell auf eure Wettbewerber konfiguriert",
+            "price_starter": 590,
+            "product_handle": "theo-ki-marktanalyst"
           }
         }
       },
       "block_order": [
-        "judith",
-        "nora",
-        "stella",
-        "mila",
-        "simon",
-        "vera",
-        "paul",
-        "greta",
-        "clara",
-        "lena",
-        "felix",
-        "emma",
-        "theo",
-        "ida",
-        "pia",
-        "anton",
-        "ella",
-        "ben",
-        "finn",
-        "livia",
-        "daria",
-        "oskar",
-        "alma",
-        "liv"
+        "r_judith",
+        "r_nora",
+        "r_stella",
+        "r_simon",
+        "r_vera",
+        "r_daria",
+        "r_clara",
+        "r_mila",
+        "r_lena",
+        "r_paul",
+        "r_greta",
+        "r_emma",
+        "r_pia",
+        "r_finn",
+        "r_theo"
       ]
     },
-    "track": {
-      "type": "track-record",
+    "process": {
+      "type": "multicolumn-features",
       "settings": {
         "color_scheme": "scheme-1"
       },
       "blocks": {
-        "m1": {
-          "type": "milestone",
+        "s1": {
+          "type": "column",
           "settings": {
-            "tag": "Enterprise Software & UX/UI",
-            "title": "adesso SE & VR Banking App",
-            "text": "Jahrelange Erfahrung bei einem der größten deutschen IT-Beratungskonzerne im Versicherungs- und Bankensektor. Mitentwicklung an der VR Banking App (12 Mio.+ Downloads, 5 Mio.+ tägliche Logins)."
+            "eyebrow": "SCHRITT 01",
+            "title": "Auswählen & Bezahlen",
+            "text": "Du wählst einen oder mehrere KI-Mitarbeiter im gewünschten Umfang direkt zum Festpreis aus und bezahlst über den Shopify-Checkout."
           }
         },
-        "m2": {
-          "type": "milestone",
+        "s2": {
+          "type": "column",
           "settings": {
-            "tag": "Eigener Praxisbeweis",
-            "title": "Virale Pilates-Marke (1 Mio.+ Views)",
-            "text": "Aufbau und Skalierung einer eigenen Marke mithilfe autonomer KI-Mitarbeiter für SEO, SEA und Backoffice. Was ich für Ihre Firma baue, läuft in meinem eigenen Unternehmen bereits täglich produktiv."
+            "eyebrow": "SCHRITT 02",
+            "title": "Onboarding-Termin",
+            "text": "Direkt nach dem Kauf treffen wir uns zum persönlichen Onboarding-Termin und klären eure spezifischen Branchenanforderungen."
           }
         },
-        "m3": {
-          "type": "milestone",
+        "s3": {
+          "type": "column",
           "settings": {
-            "tag": "Internationale Perspektive",
-            "title": "Pragmatisch & Ergebnisorientiert",
-            "text": "Stationen im In- und Ausland (u. a. Dubai) sowie die Verantwortung als Familienvater prägen meine Arbeitsweise: funktionierende Systeme mit klarem ROI und ehrlichen Festpreisen."
+            "eyebrow": "SCHRITT 03",
+            "title": "Individuelle Umsetzung",
+            "text": "Wir besprechen die Umsetzung im Detail und passen unser erprobtes Grundgerüst technisch exakt an eure Systeme und Regeln an."
+          }
+        },
+        "s4": {
+          "type": "column",
+          "settings": {
+            "eyebrow": "SCHRITT 04",
+            "title": "Review & Go-Live",
+            "text": "Im gemeinsamen Review prüfen wir alle Ergebnisse am echten Praxisfall – danach geht euer KI-Mitarbeiter direkt in den Live-Betrieb."
           }
         }
       },
       "block_order": [
-        "m1",
-        "m2",
-        "m3"
+        "s1",
+        "s2",
+        "s3",
+        "s4"
       ]
     },
     "pricing": {
-      "type": "pricing-configurator",
+      "type": "pricing-tiers",
       "settings": {
         "color_scheme": "scheme-2"
+      }
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "color_scheme": "scheme-1"
       },
-      "disabled": true
+      "blocks": {
+        "t1": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Mit Judith im Backoffice und Nora für unsere Google-Sichtbarkeit sparen wir jede Woche rund 18 Stunden Verwaltungsarbeit. Gleichzeitig haben sich unsere Probetraining-Buchungen über lokale Suchanfragen spürbar erhöht – und der Festpreis war von Anfang an auf den Euro genau klar.",
+            "company": "Pilats Place",
+            "author": "Studioleitung · Boutique Pilates & Gesundheit"
+          }
+        },
+        "t2": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Auf unseren Baustellen laufen täglich Fristen, Nachträge und Freigaben zusammen. Paul und Judith liefern uns jeden Montagmorgen eine strukturierte Übersicht aller offenen Entscheidungen pro Bauprojekt. Im Onboarding wurde das Grundgerüst exakt auf unsere Bauabläufe angepasst.",
+            "company": "Hanes Bau",
+            "author": "Geschäftsführung & Bauleitung · Hoch- und Tiefbau"
+          }
+        },
+        "t3": {
+          "type": "testimonial",
+          "settings": {
+            "quote": "Bei tausenden Getränke-Artikeln, Pfandlogiken und wechselnden Wochenaktionen hatten wir früher ständig Fehler in Preislisten. Daria prüft unsere Artikellisten automatisch auf Dubletten und Gebinde-Fehler, und Simon kontrolliert jede Aktion vor dem Start. Das spart uns monatlich über 2.000 € an manueller Nacharbeit.",
+            "company": "Getränke Express Niederrhein",
+            "author": "Betriebsleitung · Getränkefachgroßhandel & Lieferdienst"
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3"
+      ]
     },
     "faq": {
       "type": "faq-accordion",
       "settings": {
-        "color_scheme": "scheme-1",
-        "badge_text": "Einrichtung",
-        "heading": "So kommt dein KI-Mitarbeiter ins Team",
-        "description": "Vom ersten Interesse bis zur persönlichen Einführung."
+        "color_scheme": "scheme-2"
       },
       "blocks": {
         "f1": {
           "type": "faq",
           "settings": {
-            "question": "Wie merke ich eine Rolle vor?",
-            "answer": "Wähle eine Rolle im Katalog und sende das Formular ab. Wir informieren dich, sobald es für diese Rolle einen Starttermin oder Pilotplatz gibt."
+            "question": "Wie funktioniert das Prinzip aus fertigem Grundgerüst und branchenspezifischer Individualisierung?",
+            "answer": "Jeder KI-Mitarbeiter in unserem Shop verfügt bereits über ein technisch erprobtes Grundgerüst für seine jeweilige Fachaufgabe. Nach deiner Bestellung passen wir dieses Grundgerüst im gemeinsamen Onboarding-Termin exakt an eure Branche, eure Vorlagen, eure Tonalität und eure bestehenden Systeme an."
           }
         },
         "f2": {
           "type": "faq",
           "settings": {
-            "question": "Wann kann ich buchen?",
-            "answer": "Sobald eine Rolle buchbar ist, findest du auf ihrer Produktseite den Leistungsumfang, unterstützte Systeme und den Preis."
+            "question": "Muss ich erst ein Angebot anfragen, oder gelten die angezeigten Festpreise direkt?",
+            "answer": "Unsere Preise sind zu 100 % transparent und sofort sichtbar. Du musst kein Verkaufsgespräch führen, um Preise zu erfahren: Auf jeder Karte wählst du direkt zwischen Starter (ab 490 €), Branchen-Individual (+500 €) und Enterprise-Umfang (+1.200 €) und kannst sofort über den Shopify-Warenkorb bestellen."
           }
         },
         "f3": {
           "type": "faq",
           "settings": {
-            "question": "Wie läuft die Einführung ab?",
-            "answer": "Nach der Buchung vereinbaren wir einen persönlichen Termin, verbinden die vereinbarten Systeme und führen dein Team am ersten konkreten Arbeitsablauf ein."
+            "question": "Wie viel Personalkosten spart ein KI-Mitarbeiter und welchen Umsatz bringt er?",
+            "answer": "Eine Rolle wie KI-Bürokraft Judith oder Projektassistenz Paul nimmt eurem Team im Schnitt 15 bis 25 Stunden wiederkehrende Routinearbeit pro Woche ab – das entspricht rund 1.500 € bis 2.500 € eingesparten Personalkosten im Monat. Rollen wie KI-SEO-Managerin Nora oder KI-SEA-Managerin Stella steigern zudem aktiv die Sichtbarkeit und generieren je nach Branche 4.500 € bis über 12.000 € zusätzlichen Monatsumsatz."
+          }
+        },
+        "f4": {
+          "type": "faq",
+          "settings": {
+            "question": "Welcher Umfang (Starter, Branchen-Individual oder Enterprise) passt zu unserem Unternehmen?",
+            "answer": "Starter eignet sich für kleinere Teams mit genau einem Zielsystem (z. B. ein Aufgabenboard oder eine Website). Branchen-Individual ist ideal für mittelständische Betriebe, die 2–3 Tools verknüpfen und eigene Branchenregeln hinterlegen möchten. Enterprise-Umfang deckt komplexe Prozesse mit bis zu 5 Systemen, großen Artikellisten (ERP/CSV) und mehrstufigen Freigaben ab."
+          }
+        },
+        "f5": {
+          "type": "faq",
+          "settings": {
+            "question": "Wie läuft der Prozess nach der Bezahlung im Shopify-Checkout genau ab?",
+            "answer": "Nach dem Checkout durchlaufen wir vier klare Schritte: 1. Bestellbestätigung mit Direktlink zur Terminwahl. 2. Persönlicher Onboarding-Termin, in dem wir eure Anforderungen und Zugänge im Detail besprechen. 3. Technische Umsetzung und Individualisierung durch unser Team. 4. Gemeinsames Live-Review am echten Praxisbeispiel mit anschließender Übergabe."
+          }
+        },
+        "f6": {
+          "type": "faq",
+          "settings": {
+            "question": "Ich möchte noch nicht direkt kaufen – kann ich vorab eine individuelle Beratung buchen?",
+            "answer": "Ja, jederzeit. Wenn du vor der Bestellung klären möchtest, welche KI-Mitarbeiter für deinen Betrieb den größten wirtschaftlichen Hebel haben oder welcher Paketumfang passt, kannst du unten über das Formular kostenfrei eine individuelle Beratung buchen."
+          }
+        },
+        "f7": {
+          "type": "faq",
+          "settings": {
+            "question": "Sind die KI-Mitarbeiter DSGVO-konform und was passiert mit unseren Unternehmensdaten?",
+            "answer": "Ja. Alle Workflows werden streng DSGVO-konform auf europäischen Servern bzw. über geschützte API-Schnittstellen eingerichtet. Eure Geschäftsdaten werden niemals zum Training öffentlicher KI-Modelle verwendet, und jede Rolle erhält nur Zugriff auf genau die Vorlagen oder Listen, die sie für ihren Arbeitsauftrag benötigt."
+          }
+        },
+        "f8": {
+          "type": "faq",
+          "settings": {
+            "question": "Wie lange dauert die Einrichtung vom Onboarding-Termin bis zum Review?",
+            "answer": "Da wir nicht bei null anfangen, sondern auf unseren bewährten Grundgerüsten aufbauen, dauert die branchenspezifische Anpassung im Starter- und Individual-Paket in der Regel nur 5 bis 10 Werktage bis zum gemeinsamen Review."
+          }
+        },
+        "f9": {
+          "type": "faq",
+          "settings": {
+            "question": "Gibt es laufende Pflicht-Abos oder lange Mindestvertragslaufzeiten?",
+            "answer": "Nein. Die Einrichtung bezahlst du transparent als einmaligen Festpreis im Shop. Für laufendes Hosting, API-Monitoring und Weiterentwicklung bieten wir optionale Wartungspakete (ab 149 € / Monat) an, die monatlich kündbar sind."
+          }
+        },
+        "f10": {
+          "type": "faq",
+          "settings": {
+            "question": "Mit welchen bestehenden Systemen und Branchen-Tools arbeiten die KI-Mitarbeiter zusammen?",
+            "answer": "Unsere Rollen lassen sich unter anderem mit gängigen Aufgaben- und Projektboards (Trello, Asana, Monday, Notion, ClickUp), Shopsystemen (Shopify, WooCommerce), Websites, Google Ads, Google Search Console sowie CSV-/Excel-Exporten aus Warenwirtschafts- und Branchensoftware verbinden."
           }
         }
       },
       "block_order": [
         "f1",
         "f2",
-        "f3"
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10"
       ]
     },
     "contact": {
       "type": "contact-lead",
       "settings": {
-        "color_scheme": "scheme-2",
-        "badge_text": "Vormerkung",
-        "heading": "Welche Rolle interessiert dich?",
-        "description": "Nenne uns deine Wunschrolle. Wir melden uns, wenn es dazu Neuigkeiten gibt.",
-        "submit_label": "Unverbindlich vormerken"
+        "color_scheme": "scheme-1"
+      }
+    },
+    "seo_footer_text": {
+      "type": "seo-content-block",
+      "settings": {
+        "color_scheme": "scheme-2"
       }
     }
   },
   "order": [
     "hero",
+    "trustify",
     "catalog",
-    "track",
+    "process",
     "pricing",
+    "testimonials",
     "faq",
-    "contact"
+    "contact",
+    "seo_footer_text"
   ]
 }

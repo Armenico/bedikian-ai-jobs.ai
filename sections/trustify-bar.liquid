@@ -1,0 +1,64 @@
+<section class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-1' }}" style="padding-bottom: 56px;">
+  <div class="container">
+    <div class="trust-seal-wrapper">
+      <!-- Graphical Trustify Seal Badge -->
+      <div class="trustify-seal-badge">
+        <div class="trustify-emblem" aria-hidden="true">
+          <svg width="52" height="52" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M32 4L54 13V30C54 45.5 44.6 56.8 32 60C19.4 56.8 10 45.5 10 30V13L32 4Z" fill="#10B981" fill-opacity="0.18" stroke="#10B981" stroke-width="3"/>
+            <path d="M32 10L48 16.8V29.8C48 41.8 41.1 50.8 32 53.5C22.9 50.8 16 41.8 16 29.8V16.8L32 10Z" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="3 2"/>
+            <path d="M23 32.5L29 38.5L41.5 25.5" stroke="#10B981" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <strong style="font-size: 14px; letter-spacing: 0.04em; text-transform: uppercase; color: #34D399;">TRUSTIFY SIEGEL</strong>
+            <span class="trustify-stars">★★★★★</span>
+          </div>
+          <strong style="font-size: 16px; display: block; margin-top: 2px;">{{ section.settings.rating_title }}</strong>
+          <span class="muted-text" style="font-size: 12px;">{{ section.settings.rating_subtitle }}</span>
+        </div>
+      </div>
+
+      <!-- 3 Additional Trust Guarantees -->
+      <div class="trust-seals-right">
+        <div class="mini-seal">
+          <div class="mini-seal-icon">EU</div>
+          <div>
+            <strong style="font-size: 13.5px; display: block;">100 % DSGVO-konform</strong>
+            <span class="muted-text" style="font-size: 12px;">Kein Training öffentlicher KI-Modelle</span>
+          </div>
+        </div>
+
+        <div class="mini-seal">
+          <div class="mini-seal-icon">€</div>
+          <div>
+            <strong style="font-size: 13.5px; display: block;">Sichtbare Festpreise</strong>
+            <span class="muted-text" style="font-size: 12px;">Sofort kalkulierbar ohne Pflicht-Anfrage</span>
+          </div>
+        </div>
+
+        <div class="mini-seal">
+          <div class="mini-seal-icon">✓</div>
+          <div>
+            <strong style="font-size: 13.5px; display: block;">Abnahme-Garantie</strong>
+            <span class="muted-text" style="font-size: 12px;">Persönliches Onboarding & Live-Review</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Trustify Siegel & Trust",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
+    { "type": "text", "id": "rating_title", "label": "Siegel-Haupttext", "default": "4,9 / 5,0 · Verifizierter B2B-Anbieter" },
+    { "type": "text", "id": "rating_subtitle", "label": "Siegel-Untertitel", "default": "Geprüfte Kundenzufriedenheit im deutschen Mittelstand" }
+  ],
+  "presets": [
+    { "name": "Trustify Siegel & Trust", "settings": { "color_scheme": "scheme-1" } }
+  ]
+}
+{% endschema %}

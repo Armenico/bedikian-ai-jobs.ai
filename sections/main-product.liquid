@@ -1,17 +1,57 @@
 <section class="shopify-section-wrapper color-scheme-1 section-spacing">
-  <div class="container" style="max-width: 900px;">
+  <div class="container" style="max-width: 980px;">
     <div class="theme-card">
-      <div class="badge-pill">KI-Agent Paket</div>
-      <h1 style="font-size: 36px; margin: 16px 0;">{{ product.title }}</h1>
-      <div class="accent-text" style="font-size: 24px; font-weight: 800; margin-bottom: 20px;">{{ product.price | money }}</div>
-      <div class="muted-text" style="margin-bottom: 28px;">{{ product.description }}</div>
-      {% form 'product', product %}
-        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
-        <button type="submit" class="btn-primary">Diesen KI-Agent direkt beauftragen</button>
-      {% endform %}
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; align-items: center;">
+        <div>
+          {% if product.featured_image != blank %}
+            {{ product.featured_image | image_url: width: 700 | image_tag: style: 'width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--color-border);', alt: product.title }}
+          {% else %}
+            <div style="aspect-ratio: 1/1; border-radius: 16px; border: 1px solid var(--color-border); display: flex; align-items: center; justify-content: center; background: var(--color-background);">
+              <span class="badge-pill">KI-Mitarbeiter</span>
+            </div>
+          {% endif %}
+        </div>
+        <div>
+          <span class="agent-roi-badge" style="margin-bottom: 12px; display: inline-block;">✓ Grundgerüst + Branchen-Individualisierung</span>
+          <h1 style="font-size: 32px; line-height: 1.2; margin-bottom: 12px;">{{ product.title }}</h1>
+          <div class="accent-text" style="font-size: 26px; font-weight: 800; margin-bottom: 16px;">{{ product.selected_or_first_available_variant.price | money }}</div>
+          <div class="muted-text" style="margin-bottom: 24px; font-size: 15px; line-height: 1.65;">{{ product.description }}</div>
+
+          {% form 'product', product %}
+            {% if product.variants.size > 1 %}
+              <label class="muted-text" style="display: block; font-size: 13px; margin-bottom: 6px;">Umfang & Unternehmensgröße wählen:</label>
+              <select name="id" class="theme-input" style="margin-bottom: 16px;">
+                {% for variant in product.variants %}
+                  <option value="{{ variant.id }}">{{ variant.title }} — {{ variant.price | money }}</option>
+                {% endfor %}
+              </select>
+            {% else %}
+              <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+            {% endif %}
+            <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 10px;">In den Warenkorb legen</button>
+            <a href="{{ routes.root_url }}#projekt-anfrage" class="btn-secondary" style="width: 100%;">Oder individuelle Beratung buchen</a>
+          {% endform %}
+        </div>
+      </div>
     </div>
   </div>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": {{ product.title | json }},
+    "description": {{ product.description | strip_html | json }},
+    "brand": { "@type": "Brand", "name": {{ settings.agency_name | default: shop.name | json }} },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": {{ cart.currency.iso_code | default: 'EUR' | json }},
+      "lowPrice": "{{ product.price_min | divided_by: 100.0 }}",
+      "highPrice": "{{ product.price_max | divided_by: 100.0 }}",
+      "availability": "https://schema.org/InStock"
+    }
+  }
+  </script>
 </section>
 {% schema %}
-{ "name": "Produkt-Details", "settings": [] }
+{ "name": "KI-Mitarbeiter Produktseite", "settings": [] }
 {% endschema %}

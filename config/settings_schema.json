@@ -1,9 +1,9 @@
 [
   {
     "name": "theme_info",
-    "theme_name": "Bedikian AI Agency OS 2.0",
-    "theme_version": "2.2.0",
-    "theme_author": "Daron Bedikian AI",
+    "theme_name": "WORKFORCE.AI Shop OS 2.0",
+    "theme_version": "6.0.0",
+    "theme_author": "WORKFORCE.AI",
     "theme_documentation_url": "https://2xaaiq-q3.myshopify.com",
     "theme_support_url": "https://2xaaiq-q3.myshopify.com"
   },
@@ -58,7 +58,7 @@
           {
             "type": "color",
             "id": "accent_secondary",
-            "label": "ROI / Status Akzent",
+            "label": "ROI / Ersparnis Akzent",
             "default": "#10B981"
           },
           {
@@ -124,19 +124,19 @@
     ]
   },
   {
-    "name": "Agentur & Branding",
+    "name": "Marke & Rechtliches",
     "settings": [
       {
         "type": "text",
         "id": "agency_name",
-        "label": "Agentur-Name",
-        "default": "BEDIKIAN.AI"
+        "label": "Markenname",
+        "default": "WORKFORCE.AI"
       },
       {
         "type": "text",
-        "id": "founder_name",
-        "label": "Gründer",
-        "default": "Daron Bedikian"
+        "id": "company_legal",
+        "label": "Firmenbezeichnung im Footer",
+        "default": "WORKFORCE.AI · KI-Mitarbeiter für Unternehmen"
       }
     ]
   }

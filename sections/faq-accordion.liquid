@@ -1,5 +1,5 @@
-<section id="einfuehrung" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-1' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
-  <div class="container" style="max-width: 860px;">
+<section id="faq" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-2' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container" style="max-width: 900px;">
     <div class="section-header text-center">
       <div class="badge-pill">{{ section.settings.badge_text }}</div>
       <h2>{{ section.settings.heading }}</h2>
@@ -14,38 +14,50 @@
       {% endfor %}
     </div>
   </div>
+
+  <!-- Structured FAQPage JSON-LD for Google Rich Results -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {% for block in section.blocks %}
+      {
+        "@type": "Question",
+        "name": {{ block.settings.question | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ block.settings.answer | json }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {% endfor %}
+    ]
+  }
+  </script>
 </section>
 {% schema %}
 {
-  "name": "FAQ / Häufige Fragen",
+  "name": "FAQ / Klappbare Fragen",
   "settings": [
     { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
-    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Häufige Fragen" },
-    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Alles zu Datenschutz, Festpreisen & Integration." },
-    { "type": "textarea", "id": "description", "label": "Untertitel", "default": "Transparente Antworten auf die wichtigsten Fragen vor dem Projektstart." },
-    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 88 },
-    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 88 }
+    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "Häufige Fragen (FAQ)" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Antworten zu KI-Mitarbeitern, Festpreisen, Onboarding & DSGVO." },
+    { "type": "textarea", "id": "description", "label": "Untertitel", "default": "Alle Details transparent zusammengefasst – einfach Frage anklicken und aufklappen." },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 84 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 84 }
   ],
   "blocks": [
     {
       "type": "faq",
       "name": "Frage & Antwort",
       "settings": [
-        { "type": "text", "id": "question", "label": "Frage", "default": "Arbeiten die KI-Agents DSGVO-konform?" },
-        { "type": "textarea", "id": "answer", "label": "Antwort", "default": "Ja. Alle Workflows werden auf EU-Servern oder Ihren eigenen Cloud-Instanzen aufgesetzt, ohne dass Ihre Unternehmensdaten zum Training öffentlicher Modelle verwendet werden." }
+        { "type": "text", "id": "question", "label": "Frage", "default": "Wie funktioniert das Prinzip aus Grundgerüst und Individualisierung?" },
+        { "type": "textarea", "id": "answer", "label": "Antwort", "default": "Jeder KI-Mitarbeiter basiert auf einem erprobten Grundgerüst. Im gemeinsamen Onboarding-Termin nach dem Kauf passen wir Regeln, Vorlagen und Schnittstellen exakt an eure Branche an." }
       ]
     }
   ],
   "presets": [
-    {
-      "name": "FAQ / Häufige Fragen",
-      "settings": { "color_scheme": "scheme-1" },
-      "blocks": [
-        { "type": "faq", "settings": { "question": "Arbeiten die KI-Agents DSGVO-konform?", "answer": "Ja. Alle Workflows werden auf EU-Servern oder Ihren eigenen Instanzen aufgesetzt, ohne dass Ihre Daten zum Training öffentlicher Modelle genutzt werden." } },
-        { "type": "faq", "settings": { "question": "Wie schnell ist der erste KI-Mitarbeiter einsatzbereit?", "answer": "Je nach Komplexität und Schnittstellen ist ein spezialisierter KI-Agent in der Regel innerhalb von 7 bis 14 Werktagen produktiv im Einsatz." } },
-        { "type": "faq", "settings": { "question": "Gehören die Workflows nach der Übergabe unserem Unternehmen?", "answer": "Ja, zu 100 %. Sie erhalten die vollständige System-Dokumentation, alle Zugänge sowie eine Einweisung für Ihr Team." } }
-      ]
-    }
+    { "name": "FAQ / Klappbare Fragen", "settings": { "color_scheme": "scheme-2" } }
   ]
 }
 {% endschema %}

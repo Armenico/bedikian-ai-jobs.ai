@@ -1,14 +1,44 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html lang="{{ request.locale.iso_code | default: 'de' }}">
 <head>
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="canonical" href="{{ canonical_url }}">
+
   <title>
-    {{ page_title }}
-    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    {% if template.name == 'index' %}
+      KI-Mitarbeiter für Unternehmen kaufen | Festpreis & Branchen-Setup – {{ settings.agency_name | default: shop.name }}
+    {% else %}
+      {{ page_title }} | {{ settings.agency_name | default: shop.name }}
+    {% endif %}
   </title>
-  <meta name="description" content="KI-Automatisierungsagentur von Daron Bedikian. Autonome KI-Mitarbeiter zum transparenten Festpreis.">
+
+  {% assign default_seo_desc = 'KI-Mitarbeiter & KI-Agenten für Unternehmen zum transparenten Festpreis: Büro, SEO, SEA, Design & E-Commerce automatisieren. Erprobtes Grundgerüst inkl. branchenspezifischer Individualisierung.' %}
+  <meta name="description" content="{{ page_description | default: default_seo_desc | escape }}">
+  <meta name="robots" content="index,follow">
+
+  <meta property="og:site_name" content="{{ settings.agency_name | default: shop.name }}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <meta property="og:title" content="{% if template.name == 'index' %}KI-Mitarbeiter für Unternehmen zum Festpreis | {{ settings.agency_name }}{% else %}{{ page_title }}{% endif %}">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="{{ page_description | default: default_seo_desc | escape }}">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": {{ settings.agency_name | default: "WORKFORCE.AI" | json }},
+    "url": {{ shop.url | json }},
+    "description": "Digitale KI-Mitarbeiter und KI-Agenten für Unternehmen mit branchenspezifischer Individualisierung zum transparenten Festpreis.",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "47",
+      "bestRating": "5"
+    }
+  }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,5 +85,13 @@
     {{ content_for_layout }}
   </main>
   {% section 'footer' %}
+
+  <div id="cart-toast" class="cart-toast" role="status">
+    <span class="trustify-check">✓</span>
+    <div style="flex: 1; font-size: 13.5px;">
+      <strong id="cart-toast-text">KI-Mitarbeiter hinzugefügt</strong>
+    </div>
+    <a href="{{ routes.cart_url }}" class="btn-primary" style="padding: 8px 14px; font-size: 12.5px;">Zur Kasse</a>
+  </div>
 </body>
 </html>

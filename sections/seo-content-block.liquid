@@ -1,0 +1,29 @@
+<section class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-2' }}" style="padding: 56px 0; border-top: 1px solid var(--color-border);">
+  <div class="container">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 32px;">
+      <div>
+        <h2 style="font-size: 19px; margin-bottom: 10px;">KI-Mitarbeiter für Unternehmen kaufen – statt teurer Einzelprojekte</h2>
+        <p class="muted-text" style="font-size: 13.5px; line-height: 1.65;">
+          Mit spezialisierten <strong>KI-Mitarbeitern</strong> automatisieren mittelständische Unternehmen wiederkehrende Aufgaben in Büro, Buchhaltungs-Vorbereitung, Projektmanagement, SEO, Google Ads (SEA) und E-Commerce. Anders als generische Chatbots arbeitet jeder <strong>KI-Agent für Unternehmen</strong> nach einem definierten Arbeitsauftrag. Unser technisches Grundgerüst sorgt für schnelle Einsatzbereitschaft zum sichtbaren Festpreis, während die anschließende Individualisierung eure Branchenregeln präzise abbildet.
+        </p>
+      </div>
+      <div>
+        <h2 style="font-size: 19px; margin-bottom: 10px;">Messbare Kostenersparnis & planbarer Umsatz durch KI-Automatisierung</h2>
+        <p class="muted-text" style="font-size: 13.5px; line-height: 1.65;">
+          Ob als <strong>KI-Bürokraft</strong> für Wochenübersichten und Fristen, als <strong>KI-SEO-Agent</strong> für dauerhaft mehr Sichtbarkeit bei Google oder als <strong>KI-Datenmanagerin</strong> für fehlerfreie Artikellisten im Groß- und Einzelhandel: Digitale Mitarbeiter reduzieren manuelle Routinekosten um bis zu 75 % und schaffen messbaren Mehrumsatz über digitale Verkaufskanäle – komplett DSGVO-konform und ohne lange Mindestvertragslaufzeiten.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "SEO-Textblock (Keywords)",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" }
+  ],
+  "presets": [
+    { "name": "SEO-Textblock (Keywords)", "settings": { "color_scheme": "scheme-2" } }
+  ]
+}
+{% endschema %}

@@ -6,16 +6,16 @@
   },
   "products": {
     "product": {
-      "add_to_cart": "KI-Agent konfigurieren & buchen",
-      "sold_out": "Aktuell ausgebucht",
+      "add_to_cart": "In den Warenkorb legen",
+      "sold_out": "Aktuell ausgelastet",
       "unavailable": "Nicht verfügbar"
     }
   },
   "sections": {
     "cart": {
-      "title": "Deine KI-Belegschaft",
-      "empty": "Noch keine KI-Agents ausgewählt.",
-      "checkout": "Direkt über Shopify beauftragen"
+      "title": "Dein ausgewählter KI-Warenkorb",
+      "empty": "Noch kein KI-Mitarbeiter im Warenkorb.",
+      "checkout": "Zur Kasse & Onboarding starten"
     }
   }
 }

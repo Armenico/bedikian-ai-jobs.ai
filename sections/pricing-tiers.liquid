@@ -1,0 +1,87 @@
+<section id="preise" class="shopify-section-wrapper color-{{ section.settings.color_scheme | default: 'scheme-2' }} section-spacing" style="--pad-top: {{ section.settings.padding_top }}px; --pad-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="container">
+    <div class="section-header">
+      <div class="badge-pill">{{ section.settings.badge_text }}</div>
+      <h2>{{ section.settings.heading }}</h2>
+      <p>{{ section.settings.description }}</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="theme-card pricing-card">
+        <div>
+          <span class="agent-category">Umfang S · Kleine Teams & Einzel-System</span>
+          <h3 style="font-size: 23px; margin: 10px 0 6px;">Starter (Grundgerüst)</h3>
+          <p class="muted-text" style="font-size: 14px;">Perfekt für Studios, Selbstständige und kleine Betriebe mit einem klar abgegrenzten Hauptsystem.</p>
+          <div style="margin: 20px 0; padding: 16px; border-radius: 12px; background: var(--color-background); border: 1px solid var(--color-border);">
+            <strong class="accent-text" style="font-size: 28px;">490 € – 690 €</strong>
+            <span class="muted-text" style="display: block; font-size: 12.5px; margin-top: 4px;">einmaliges Setup je Rolle · optional 149 € / Mo. Wartung</span>
+          </div>
+          <ul class="pricing-list">
+            <li>Erprobtes KI-Grundgerüst der gewählten Rolle</li>
+            <li>Anbindung an <strong>1 Zielsystem</strong> (z. B. Aufgabenboard, Shop oder Website)</li>
+            <li>60 Min. persönlicher Onboarding-Termin</li>
+            <li>Gemeinsames Abschluss-Review & Übergabe</li>
+          </ul>
+        </div>
+        <a href="#ki-mitarbeiter" class="btn-secondary" style="width: 100%;">Im Katalog ab 490 € wählen</a>
+      </div>
+
+      <div class="theme-card pricing-card featured">
+        <div>
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <span class="agent-category">Umfang M · Mittelstand & Handwerk</span>
+            <span class="agent-roi-badge">Meistgebucht</span>
+          </div>
+          <h3 style="font-size: 23px; margin: 10px 0 6px;">Branchen-Individual</h3>
+          <p class="muted-text" style="font-size: 14px;">Für Unternehmen mit eigenen Branchenregeln, spezifischem Fachvokabular und mehreren verknüpften Tools.</p>
+          <div style="margin: 20px 0; padding: 16px; border-radius: 12px; background: var(--color-background); border: 1px solid var(--color-border);">
+            <strong class="accent-text" style="font-size: 28px;">990 € – 1.190 €</strong>
+            <span class="muted-text" style="display: block; font-size: 12.5px; margin-top: 4px;">einmaliges Setup (+500 € auf Starter) · optional 249 € / Mo. Wartung</span>
+          </div>
+          <ul class="pricing-list">
+            <li>Grundgerüst + <strong>tiefe Branchen-Individualisierung</strong></li>
+            <li>Anbindung von <strong>2 bis 3 Systemen / Datenquellen</strong></li>
+            <li>Individuelle Prüfregeln, Vorlagen & Tonalität</li>
+            <li>Ausführlicher Onboarding-Workshop + 2 Review-Schleifen</li>
+          </ul>
+        </div>
+        <a href="#ki-mitarbeiter" class="btn-primary" style="width: 100%;">Im Katalog direkt auswählen</a>
+      </div>
+
+      <div class="theme-card pricing-card">
+        <div>
+          <span class="agent-category">Umfang L · Großer Umfang & Logistik/Bau</span>
+          <h3 style="font-size: 23px; margin: 10px 0 6px;">Enterprise-Umfang</h3>
+          <p class="muted-text" style="font-size: 14px;">Für komplexe Abläufe, große Artikel-/Projektdatenmengen, Freigabestufen und abteilungsübergreifende Workflows.</p>
+          <div style="margin: 20px 0; padding: 16px; border-radius: 12px; background: var(--color-background); border: 1px solid var(--color-border);">
+            <strong class="accent-text" style="font-size: 28px;">1.690 € – 1.890 €</strong>
+            <span class="muted-text" style="display: block; font-size: 12.5px; margin-top: 4px;">einmaliges Setup (+1.200 € auf Starter) · optional 390 € / Mo. SLA</span>
+          </div>
+          <ul class="pricing-list">
+            <li>Maßgeschneiderte Multi-Step-Workflows & Freigaben</li>
+            <li>Anbindung von <strong>bis zu 5 Systemen, ERP- oder CSV-Feeds</strong></li>
+            <li>Eigene geschützte EU-Cloud-Umgebung (DSGVO)</li>
+            <li>Team-Schulung, Dokumentation & 30 Tage Hypercare</li>
+          </ul>
+        </div>
+        <a href="#ki-mitarbeiter" class="btn-secondary" style="width: 100%;">Im Katalog direkt auswählen</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Transparente Preisstruktur",
+  "settings": [
+    { "type": "color_scheme", "id": "color_scheme", "label": "Farbschema" },
+    { "type": "text", "id": "badge_text", "label": "Badge-Text", "default": "100 % Preistransparenz ohne Anfrage" },
+    { "type": "text", "id": "heading", "label": "Überschrift", "default": "Klare Festpreise für jede Unternehmensgröße – direkt auf jeder Karte wählbar." },
+    { "type": "textarea", "id": "description", "label": "Untertitel", "default": "Bei uns musst du kein Verkaufsgespräch führen, um Preise zu erfahren. Jede Rolle hat einen festen Basispreis für das Grundgerüst und zwei klar kalkulierte Ausbaustufen für größeren Integrationsumfang." },
+    { "type": "range", "id": "padding_top", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand oben", "default": 84 },
+    { "type": "range", "id": "padding_bottom", "min": 20, "max": 140, "step": 4, "unit": "px", "label": "Abstand unten", "default": 84 }
+  ],
+  "presets": [
+    { "name": "Transparente Preisstruktur", "settings": { "color_scheme": "scheme-2" } }
+  ]
+}
+{% endschema %}
